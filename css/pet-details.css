@@ -1,0 +1,305 @@
+/* ==========================================================================
+   Paw Home - Pet Details Page Stylesheet (css/pet-details.css)
+   ==========================================================================
+   Complements css/style.css using the Paw Home theme palette:
+     --cream (#FFF6EC), --navy (#2B2D42), --orange (#E8743B),
+     --orange-dark (#C95A24), --teal (#2A9D8F), --red (#D62828), --gray (#EEEEEE)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Back Link Bar & Not Found Card
+   -------------------------------------------------------------------------- */
+.pet-breadcrumb-bar {
+  background-color: var(--cream);
+  border-bottom: 1px solid rgba(43, 45, 66, 0.08);
+  padding: 0.85rem 0;
+}
+
+.pet-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.pet-back-link:hover {
+  color: var(--orange);
+  text-decoration: underline;
+}
+
+.pet-not-found-card {
+  max-width: 560px;
+  background-color: var(--white);
+  border: 1px solid rgba(43, 45, 66, 0.12);
+  border-radius: 1rem;
+  box-shadow: 0 6px 20px rgba(43, 45, 66, 0.07);
+  padding: 2.5rem 1.75rem;
+  text-align: center;
+}
+
+.pet-not-found-text {
+  color: rgba(43, 45, 66, 0.78);
+}
+
+/* --------------------------------------------------------------------------
+   2. Left Column: Main Photo & 3 Clickable Thumbnails
+   -------------------------------------------------------------------------- */
+.pet-gallery-card {
+  background-color: var(--white);
+  border: 1px solid rgba(43, 45, 66, 0.1);
+  border-radius: 1rem;
+  box-shadow: 0 6px 20px rgba(43, 45, 66, 0.07);
+  padding: 1rem;
+}
+
+.pet-main-photo-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: var(--gray);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  margin-bottom: 0.85rem;
+}
+
+.pet-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background-color: var(--gray);
+}
+
+.pet-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.pet-thumb-btn {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 0.65rem;
+  background-color: var(--gray);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pet-thumb-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(232, 116, 59, 0.65);
+}
+
+.pet-thumb-btn.is-active {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 2px rgba(232, 116, 59, 0.25);
+}
+
+.pet-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background-color: var(--gray);
+}
+
+/* --------------------------------------------------------------------------
+   3. Right Column: Pet Details, Specs Grid & Orange Action Buttons
+   -------------------------------------------------------------------------- */
+.pet-info-card,
+.pet-panel-card {
+  background-color: var(--white);
+  border: 1px solid rgba(43, 45, 66, 0.1);
+  border-radius: 1rem;
+  box-shadow: 0 6px 20px rgba(43, 45, 66, 0.07);
+  padding: 1.5rem;
+}
+
+.pet-detail-title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.pet-detail-breed {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: rgba(43, 45, 66, 0.75);
+}
+
+.pet-specs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem 1.25rem;
+  background-color: var(--cream);
+  border: 1px solid rgba(43, 45, 66, 0.08);
+  border-radius: 0.85rem;
+  padding: 1rem 1.1rem;
+  margin: 0;
+}
+
+.pet-spec-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  border-bottom: 1px dashed rgba(43, 45, 66, 0.14);
+  padding-bottom: 0.45rem;
+}
+
+.pet-spec-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(43, 45, 66, 0.72);
+  margin: 0;
+}
+
+.pet-spec-value {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0;
+  text-align: right;
+}
+
+.pet-detail-desc {
+  color: var(--navy);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* Heart Save Button (orange theme, clearly indicates saved vs unsaved state) */
+.pet-save-btn {
+  background-color: var(--orange);
+  border-color: var(--orange);
+  color: var(--white);
+}
+
+.pet-save-btn.is-favourite {
+  background-color: var(--orange-dark);
+  border-color: var(--orange-dark);
+  box-shadow: 0 4px 12px rgba(201, 90, 36, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   4. Mini Compatibility Calculator
+   -------------------------------------------------------------------------- */
+.match-result-box {
+  background-color: var(--cream);
+  border: 1px solid rgba(43, 45, 66, 0.1);
+  border-radius: 0.85rem;
+  padding: 1.15rem 1.25rem;
+}
+
+.match-score-heading {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.match-score-value {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--orange-dark);
+}
+
+.match-meter-track {
+  width: 100%;
+  height: 14px;
+  background-color: var(--gray);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(43, 45, 66, 0.1);
+}
+
+.match-meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background-color: var(--orange);
+  transition: width 0.35s ease, background-color 0.25s ease;
+}
+
+.match-meter-fill.is-high {
+  background-color: var(--teal);
+}
+
+.match-meter-fill.is-medium {
+  background-color: var(--orange);
+}
+
+.match-meter-fill.is-low {
+  background-color: var(--red);
+}
+
+.match-verdict {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* --------------------------------------------------------------------------
+   5. Ask About This Pet Form Validation States
+   -------------------------------------------------------------------------- */
+.paw-input.is-invalid,
+.paw-textarea.is-invalid {
+  border-color: var(--red);
+  box-shadow: 0 0 0 0.18rem rgba(214, 40, 40, 0.15);
+}
+
+/* --------------------------------------------------------------------------
+   6. Recently Viewed Small Pet Cards
+   -------------------------------------------------------------------------- */
+.pet-view-all-link {
+  font-weight: 600;
+  color: var(--orange-dark);
+}
+
+.pet-view-all-link:hover {
+  text-decoration: underline;
+}
+
+.recent-pet-card .paw-card-body {
+  padding: 0.95rem 1rem;
+}
+
+.recent-pet-card .paw-card-title {
+  font-size: 1.05rem;
+  margin-bottom: 0.2rem;
+}
+
+.recent-pet-card .paw-card-meta {
+  font-size: 0.86rem;
+  margin-bottom: 0.65rem;
+}
+
+.recent-empty-note {
+  background-color: var(--white);
+  border: 1px dashed rgba(43, 45, 66, 0.22);
+  border-radius: 0.85rem;
+  padding: 1.25rem;
+  color: rgba(43, 45, 66, 0.78);
+}
+
+/* --------------------------------------------------------------------------
+   7. Responsive Adjustments (Tablet & Desktop)
+   -------------------------------------------------------------------------- */
+@media (min-width: 576px) {
+  .pet-specs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .pet-info-card,
+  .pet-panel-card {
+    padding: 1.85rem;
+  }
+
+  .pet-detail-title {
+    font-size: 2.2rem;
+  }
+}
