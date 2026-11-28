@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Details | Paw Home</title>
+
+  <!-- Bootstrap 5 CSS (CDN) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+  <!-- Paw Home Global Theme & Pet Details Styles (relative paths from pages/) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pet-details.css">
+</head>
+<body>
+  <!-- Accessible skip link for keyboard users -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Shared header injected by ../js/layout.js -->
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+    <!-- Top Back Link Bar -->
+    <div class="pet-breadcrumb-bar">
+      <div class="container">
+        <a href="pets.html" class="pet-back-link">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Browse Pets</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Edge Case: Missing or unknown pet ID -->
+    <section
+      id="pet-not-found"
+      class="paw-section d-none"
+      aria-labelledby="not-found-title"
+      aria-live="polite"
+    >
+      <div class="container">
+        <div class="pet-not-found-card mx-auto">
+          <h1 id="not-found-title" class="paw-section-title mb-2">Pet not found</h1>
+          <p class="pet-not-found-text mb-4">
+            We could not find a pet matching this link. The listing may have been removed or the
+            web address may be incomplete.
+          </p>
+          <a href="pets.html" class="btn-paw">Back to Browse Pets</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Pet Details Content (shown when a valid pet is found) -->
+    <div id="pet-details-content" class="d-none">
+      <!-- 1 & 2. Top Section: Photo + 3 Thumbnails (Left) and Info + Actions (Right) -->
+      <section class="paw-section-sm pt-4" aria-labelledby="pet-name">
+        <div class="container">
+          <div class="row g-4 g-lg-5 align-items-start">
+            <!-- Left Column: Large Main Photo + 3 Clickable Thumbnails -->
+            <div class="col-12 col-lg-6">
+              <div class="pet-gallery-card">
+                <div class="pet-main-photo-wrap">
+                  <img
+                    id="pet-main-img"
+                    src=""
+                    alt=""
+                    class="pet-main-img"
+                  >
+                </div>
+
+                <div
+                  id="pet-thumbnails"
+                  class="pet-thumbnails"
+                  role="group"
+                  aria-label="Pet photo thumbnails"
+                ></div>
+              </div>
+            </div>
+
+            <!-- Right Column: Pet Details, Badges, Description, and Orange Action Buttons -->
+            <div class="col-12 col-lg-6">
+              <div class="pet-info-card">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <span id="pet-species" class="paw-badge paw-badge-navy"></span>
+                  <div id="pet-badges" class="d-flex flex-wrap gap-2"></div>
+                </div>
+
+                <h1 id="pet-name" class="pet-detail-title mb-1"></h1>
+                <p id="pet-breed" class="pet-detail-breed mb-3"></p>
+
+                <!-- Key Pet Attributes -->
+                <dl class="pet-specs-grid mb-3">
+                  <div class="pet-spec-item">
+                    <dt class="pet-spec-label">Age</dt>
+                    <dd id="pet-age" class="pet-spec-value"></dd>
+                  </div>
+                  <div class="pet-spec-item">
+                    <dt class="pet-spec-label">Gender</dt>
+                    <dd id="pet-gender" class="pet-spec-value"></dd>
+                  </div>
+                  <div class="pet-spec-item">
+                    <dt class="pet-spec-label">Size</dt>
+                    <dd id="pet-size" class="pet-spec-value"></dd>
+                  </div>
+                  <div class="pet-spec-item">
+                    <dt class="pet-spec-label">City</dt>
+                    <dd id="pet-city" class="pet-spec-value"></dd>
+                  </div>
+                  <div class="pet-spec-item">
+                    <dt class="pet-spec-label">Shelter</dt>
+                    <dd id="pet-shelter" class="pet-spec-value"></dd>
+                  </div>
+                  <div class="pet-spec-item">
+                    <dt class="pet-spec-label">Adoption Fee</dt>
+                    <dd id="pet-fee" class="pet-spec-value"></dd>
+                  </div>
+                </dl>
+
+                <p id="pet-description" class="pet-detail-desc mb-4"></p>
+
+                <!-- Primary Orange Buttons: Adopt Me + Save Heart Button -->
+                <div class="pet-actions d-flex flex-wrap align-items-center gap-3">
+                  <a id="adopt-btn" href="adopt.html" class="btn-paw">Adopt Me</a>
+
+                  <button
+                    type="button"
+                    id="save-btn"
+                    class="btn-paw pet-save-btn"
+                    aria-pressed="false"
+                  >
+                    <span id="save-heart-icon" aria-hidden="true"></span>
+                    <span id="save-btn-label">Save</span>
+                  </button>
+                </div>
+
+                <!-- Screen-reader announcement when Save state changes -->
+                <p id="save-live-msg" class="visually-hidden" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Mini Compatibility Calculator: "Is this pet right for me?" -->
+      <section class="paw-section-sm" aria-labelledby="calc-heading">
+        <div class="container">
+          <div class="pet-panel-card">
+            <h2 id="calc-heading" class="paw-section-title mb-1">Is this pet right for me?</h2>
+            <p class="paw-section-subtitle mb-4">
+              Answer three quick questions about your home to estimate how well you match.
+            </p>
+
+            <form id="match-form" novalidate>
+              <div class="row g-3 align-items-end">
+                <div class="col-12 col-md-4">
+                  <label for="calc-home" class="paw-label">Home size</label>
+                  <select id="calc-home" class="paw-select">
+                    <option value="">Choose home size...</option>
+                    <option value="small-flat">Small flat</option>
+                    <option value="medium-house">Medium house</option>
+                    <option value="large-garden">Large house with garden</option>
+                  </select>
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <label for="calc-activity" class="paw-label">Activity level</label>
+                  <select id="calc-activity" class="paw-select">
+                    <option value="">Choose activity level...</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                  </select>
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <label for="calc-other-pets" class="paw-label">Other pets</label>
+                  <select id="calc-other-pets" class="paw-select">
+                    <option value="">Choose other pets...</option>
+                    <option value="none">None</option>
+                    <option value="dog">Dog</option>
+                    <option value="cat">Cat</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mt-3 d-flex flex-wrap align-items-center gap-3">
+                <button type="submit" id="check-match-btn" class="btn-paw">Check match</button>
+                <p
+                  id="calc-error"
+                  class="error-text mb-0"
+                  role="alert"
+                  aria-live="polite"
+                ></p>
+              </div>
+            </form>
+
+            <!-- Calculator Score Bar & Verdict Output -->
+            <div
+              id="calc-result"
+              class="match-result-box d-none mt-4"
+              aria-live="polite"
+            >
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="match-score-heading">Compatibility Score</span>
+                <span id="calc-score-text" class="match-score-value">0 / 100</span>
+              </div>
+
+              <div
+                class="match-meter-track"
+                role="progressbar"
+                id="calc-progressbar"
+                aria-label="Pet compatibility score"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div id="calc-score-bar" class="match-meter-fill"></div>
+              </div>
+
+              <p id="calc-verdict" class="match-verdict mb-0 mt-2"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Inquiry Form: "Ask about this pet" -->
+      <section class="paw-section-sm" aria-labelledby="ask-heading">
+        <div class="container">
+          <div class="pet-panel-card">
+            <h2 id="ask-heading" class="paw-section-title mb-1">Ask about this pet</h2>
+            <p class="paw-section-subtitle mb-4">
+              Have a question about health, habits, or visiting the shelter? Send a message below.
+            </p>
+
+            <form id="ask-form" novalidate>
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <div class="paw-form-group mb-0">
+                    <label for="ask-name" class="paw-label">Your name</label>
+                    <input
+                      type="text"
+                      id="ask-name"
+                      name="name"
+                      class="paw-input"
+                      placeholder="e.g. Ayesha Khan"
+                      autocomplete="name"
+                      aria-describedby="ask-name-error"
+                      required
+                    >
+                    <p id="ask-name-error" class="error-text mt-1 mb-0" aria-live="polite"></p>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <div class="paw-form-group mb-0">
+                    <label for="ask-email" class="paw-label">Email address</label>
+                    <input
+                      type="email"
+                      id="ask-email"
+                      name="email"
+                      class="paw-input"
+                      placeholder="e.g. ayesha@example.com"
+                      autocomplete="email"
+                      aria-describedby="ask-email-error"
+                      required
+                    >
+                    <p id="ask-email-error" class="error-text mt-1 mb-0" aria-live="polite"></p>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="paw-form-group mb-0">
+                    <label for="ask-message" class="paw-label">Message</label>
+                    <textarea
+                      id="ask-message"
+                      name="message"
+                      class="paw-textarea"
+                      placeholder="Ask at least 10 characters about this pet..."
+                      aria-describedby="ask-message-error"
+                      required
+                    ></textarea>
+                    <p id="ask-message-error" class="error-text mt-1 mb-0" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-3 d-flex flex-column align-items-start gap-2">
+                <button type="submit" id="ask-submit-btn" class="btn-paw">Send</button>
+                <p
+                  id="ask-success"
+                  class="success-text mb-0"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Recently Viewed Row (up to 4 small pet cards) -->
+      <section class="paw-section-sm pb-5" aria-labelledby="recent-heading">
+        <div class="container">
+          <div class="d-flex justify-content-between align-items-baseline flex-wrap gap-2 mb-3">
+            <h2 id="recent-heading" class="paw-section-title mb-0">Recently viewed</h2>
+            <a href="pets.html" class="pet-view-all-link">Browse all pets</a>
+          </div>
+
+          <div id="recent-pets-grid" class="row g-3"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Shared footer injected by ../js/layout.js -->
+  <div id="site-footer"></div>
+
+  <!-- Bootstrap 5 JS Bundle (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Paw Home Shared Scripts (relative paths from pages/) -->
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/layout.js"></script>
+  <!-- Pet Details Page Script -->
+  <script src="../js/pet-details.js"></script>
+</body>
+</html>
