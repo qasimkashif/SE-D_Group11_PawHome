@@ -1,0 +1,310 @@
+/* ==========================================================================
+   Paw Home - Care Guides Page Stylesheet
+   ==========================================================================
+   Uses the shared theme variables from css/style.css with clean fallbacks:
+   --orange (#E8743B), --orange-dark (#C95A24), --navy (#2B2D42),
+   --cream (#FFF6EC), --teal (#2A9D8F), --red (#D62828), --white (#FFFFFF).
+   Mobile-first layout: single column on phones, 2 columns on tablet/laptop.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Pet Tabs (fit cleanly on mobile without horizontal scrolling)
+   -------------------------------------------------------------------------- */
+.care-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.care-tab-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.65rem 0.35rem;
+  border: 2px solid rgba(43, 45, 66, 0.16);
+  border-radius: 0.85rem;
+  background-color: var(--white, #FFFFFF);
+  color: var(--navy, #2B2D42);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.care-tab-btn:hover {
+  border-color: var(--orange, #E8743B);
+  color: var(--orange-dark, #C95A24);
+  transform: translateY(-1px);
+}
+
+.care-tab-btn.is-active {
+  background-color: var(--orange, #E8743B);
+  border-color: var(--orange, #E8743B);
+  color: var(--white, #FFFFFF);
+  box-shadow: 0 4px 14px rgba(232, 116, 59, 0.28);
+}
+
+.care-tab-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   2. Active Pet Overview Banner
+   -------------------------------------------------------------------------- */
+.care-pet-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  background-color: var(--white, #FFFFFF);
+  border: 1px solid rgba(43, 45, 66, 0.1);
+  border-left: 5px solid var(--orange, #E8743B);
+  border-radius: 1rem;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 16px rgba(43, 45, 66, 0.05);
+}
+
+.care-pet-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: var(--cream, #FFF6EC);
+}
+
+.care-pet-heading {
+  font-size: 1.3rem;
+  margin-bottom: 0.25rem;
+  color: var(--navy, #2B2D42);
+}
+
+.care-pet-summary {
+  color: rgba(43, 45, 66, 0.8);
+  font-size: 0.96rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. Four Care Guide Cards Grid (1 column mobile, 2 columns tablet/laptop)
+   -------------------------------------------------------------------------- */
+.care-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.care-guide-card {
+  border-top: 4px solid var(--orange, #E8743B);
+}
+
+.care-guide-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.care-guide-tips {
+  margin: 0.5rem 0 0;
+  padding-left: 1.15rem;
+  color: rgba(43, 45, 66, 0.88);
+  font-size: 0.95rem;
+}
+
+.care-guide-tips li + li {
+  margin-top: 0.4rem;
+}
+
+.care-guide-tip-box {
+  margin-top: auto;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.65rem;
+  background-color: var(--cream, #FFF6EC);
+  border-left: 3px solid var(--teal, #2A9D8F);
+  font-size: 0.88rem;
+  color: var(--navy, #2B2D42);
+}
+
+/* Star Bookmark Button */
+.care-star-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(43, 45, 66, 0.2);
+  background-color: var(--white, #FFFFFF);
+  color: var(--navy, #2B2D42);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.care-star-btn:hover {
+  border-color: var(--orange, #E8743B);
+  color: var(--orange-dark, #C95A24);
+}
+
+.care-star-btn.is-bookmarked {
+  background-color: rgba(232, 116, 59, 0.14);
+  border-color: var(--orange, #E8743B);
+  color: var(--orange-dark, #C95A24);
+}
+
+.care-star-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   4. Bottom Tools Grid (Feeding Calculator + My Bookmarks)
+   -------------------------------------------------------------------------- */
+.care-tools-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.care-tool-card {
+  height: auto;
+}
+
+.care-calc-feedback {
+  margin-top: 1rem;
+}
+
+.care-calc-result {
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  background-color: rgba(42, 157, 143, 0.12);
+  border: 1.5px solid var(--teal, #2A9D8F);
+  color: var(--teal, #2A9D8F);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.care-calc-error {
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  background-color: rgba(214, 40, 40, 0.08);
+  border: 1.5px solid var(--red, #D62828);
+  color: var(--red, #D62828);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* My Bookmarks List */
+.care-bookmarks-count {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy, #2B2D42);
+}
+
+.care-bookmarks-empty {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background-color: var(--cream, #FFF6EC);
+  color: rgba(43, 45, 66, 0.78);
+  font-size: 0.94rem;
+  margin-bottom: 0;
+}
+
+.care-bookmarks-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.care-bookmark-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.75rem;
+  background-color: var(--cream, #FFF6EC);
+  border: 1px solid rgba(43, 45, 66, 0.1);
+}
+
+.care-bookmark-link {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--navy, #2B2D42);
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.care-bookmark-link:hover {
+  color: var(--orange-dark, #C95A24);
+  text-decoration: underline;
+}
+
+.care-bookmark-sub {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(43, 45, 66, 0.72);
+}
+
+.care-bookmark-remove {
+  border: 1px solid rgba(214, 40, 40, 0.35);
+  background-color: var(--white, #FFFFFF);
+  color: var(--red, #D62828);
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.care-bookmark-remove:hover {
+  background-color: var(--red, #D62828);
+  color: var(--white, #FFFFFF);
+}
+
+/* --------------------------------------------------------------------------
+   5. Responsive Enhancements (Tablet 768px+ & Laptop 992px+)
+   -------------------------------------------------------------------------- */
+@media (min-width: 576px) {
+  .care-tab-btn {
+    flex-direction: row;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+  }
+
+  .care-pet-banner {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (min-width: 768px) {
+  .care-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .care-tools-grid {
+    grid-template-columns: 5fr 7fr;
+  }
+}
