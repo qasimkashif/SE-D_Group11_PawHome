@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ | Paw Home</title>
+
+  <!-- Bootstrap 5 CSS (CDN) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+  <!-- Paw Home Global & Page Styles -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/faq.css">
+</head>
+<body>
+  <!-- Accessible skip link for keyboard users -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Shared header injected by ../js/layout.js -->
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+    <!-- Hero Intro -->
+    <section class="paw-hero">
+      <div class="container">
+        <span class="paw-hero-eyebrow">Help &amp; Guidance</span>
+        <h1 class="paw-hero-title">Frequently Asked Questions</h1>
+        <p class="paw-hero-subtitle mb-0">
+          Search answers about pet adoption, fees, home visits, and everyday care across Islamabad,
+          Rawalpindi, and Lahore.
+        </p>
+      </div>
+    </section>
+
+    <!-- Search + Category Chips + FAQ Accordion -->
+    <section class="paw-section" aria-labelledby="faq-browse-heading">
+      <div class="container">
+        <div class="row g-3 align-items-end mb-3">
+          <div class="col-12 col-md-6">
+            <label for="faq-search" class="paw-label">Search Questions</label>
+            <input
+              type="search"
+              id="faq-search"
+              class="paw-input"
+              placeholder="Search by keyword (e.g. vaccine, fee, balcony, Islamabad)..."
+            >
+          </div>
+          <div class="col-12 col-md-6">
+            <span class="paw-label" id="faq-category-label">Filter by Category</span>
+            <div id="faq-categories" class="faq-chips" role="group" aria-labelledby="faq-category-label">
+              <button type="button" class="faq-chip is-active" data-category="All" aria-pressed="true">
+                All
+              </button>
+              <button type="button" class="faq-chip" data-category="Adoption" aria-pressed="false">
+                Adoption
+              </button>
+              <button type="button" class="faq-chip" data-category="Costs" aria-pressed="false">
+                Costs
+              </button>
+              <button type="button" class="faq-chip" data-category="Care" aria-pressed="false">
+                Care
+              </button>
+              <button type="button" class="faq-chip" data-category="Home Visit" aria-pressed="false">
+                Home Visit
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <h2 id="faq-browse-heading" class="visually-hidden">FAQ List</h2>
+        <p id="faq-count" class="text-muted small fw-semibold mb-3" aria-live="polite"></p>
+
+        <!-- Populated by js/faq.js using FAQS.filter() and .map() -->
+        <div id="faq-list" class="accordion paw-accordion"></div>
+      </div>
+    </section>
+
+    <!-- Ask a Question Form -->
+    <section class="paw-section pt-0" aria-labelledby="ask-heading">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-8">
+            <div class="paw-card">
+              <div class="paw-card-body">
+                <span class="paw-badge paw-badge-orange align-self-start mb-2">Still Have Questions?</span>
+                <h2 id="ask-heading" class="paw-section-title">Ask a Question</h2>
+                <p class="paw-card-meta">
+                  Did not find what you were looking for? Send your question to our Islamabad
+                  coordination team and we will reply by email.
+                </p>
+
+                <form id="ask-question-form" novalidate>
+                  <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                      <div class="paw-form-group mb-0">
+                        <label for="ask-name" class="paw-label">Your Name</label>
+                        <input
+                          type="text"
+                          id="ask-name"
+                          class="paw-input"
+                          placeholder="e.g. Muizza Khan"
+                          required
+                        >
+                        <p id="ask-name-error" class="error-text mt-1 mb-0" role="alert"></p>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                      <div class="paw-form-group mb-0">
+                        <label for="ask-email" class="paw-label">Email Address</label>
+                        <input
+                          type="email"
+                          id="ask-email"
+                          class="paw-input"
+                          placeholder="e.g. name@example.com"
+                          required
+                        >
+                        <p id="ask-email-error" class="error-text mt-1 mb-0" role="alert"></p>
+                      </div>
+                    </div>
+
+                    <div class="col-12">
+                      <div class="paw-form-group mb-0">
+                        <label for="ask-question" class="paw-label">
+                          Your Question <span class="text-muted fw-normal">(minimum 15 characters)</span>
+                        </label>
+                        <textarea
+                          id="ask-question"
+                          class="paw-textarea"
+                          placeholder="Write your question about a pet, shelter visit, or adoption requirements..."
+                          required
+                        ></textarea>
+                        <p id="ask-question-error" class="error-text mt-1 mb-0" role="alert"></p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="ask-success" class="faq-submit-alert mt-3 d-none" role="status" aria-live="polite"></div>
+
+                  <div class="mt-3">
+                    <button type="submit" class="btn-paw faq-ask-submit">Submit Question</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer injected by ../js/layout.js -->
+  <div id="site-footer"></div>
+
+  <!-- Bootstrap 5 JS Bundle (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Paw Home Shared Scripts + Page Script -->
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/faq.js"></script>
+</body>
+</html>
