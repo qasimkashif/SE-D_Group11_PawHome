@@ -14,12 +14,16 @@
 
   /* Local colour variables for the login page */
   --login-white: #FFFFFF;
-  --login-orange-hover: #D46129;
+  --login-orange-btn: #C45019;
+  --login-orange-hover: #AD4312;
+  --login-orange-text: #B94E1B;
+  --login-teal-text: #1D786E;
   --login-error-red: #C62828;
   --login-border: #D5D2CC;
+  --login-input-border: #8B929E;
   --login-muted: #5C6270;
   --login-track-grey: #E2E5E9;
-  --login-shadow: rgba(43, 45, 66, 0.12);
+  --login-shadow: rgba(43, 45, 66, 0.22);
 }
 
 /* Page background and layout */
@@ -32,12 +36,48 @@
 }
 
 .login-main {
+  position: relative;
+  overflow: hidden;
   flex: 1;
   display: flex;
   align-items: center;
+  background-color: var(--navy);
+}
+
+/* Pets Collage Background */
+.login-bg-collage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  pointer-events: none;
+}
+
+.login-bg-collage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(43, 45, 66, 0.56) 0%,
+    rgba(43, 45, 66, 0.44) 50%,
+    rgba(43, 45, 66, 0.58) 100%
+  );
+}
+
+.login-bg-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 .login-section {
+  position: relative;
+  z-index: 1;
   width: 100%;
   padding: 2.5rem 0;
 }
@@ -105,7 +145,7 @@
 }
 
 .login-card .form-control {
-  border-color: var(--login-border);
+  border-color: var(--login-input-border);
   color: var(--navy);
   padding: 0.65rem 0.85rem;
 }
@@ -123,7 +163,7 @@
 /* Show / Hide Password Eye Button */
 .toggle-password-btn {
   background-color: var(--login-white);
-  border: 1px solid var(--login-border);
+  border: 1px solid var(--login-input-border);
   color: var(--navy);
   display: inline-flex;
   align-items: center;
@@ -138,18 +178,18 @@
 
 /* Remember Me Checkbox */
 .login-card .form-check-input {
-  border-color: var(--login-border);
+  border-color: var(--login-input-border);
 }
 
 .login-card .form-check-input:checked {
-  background-color: var(--orange);
-  border-color: var(--orange);
+  background-color: var(--login-orange-btn);
+  border-color: var(--login-orange-btn);
 }
 
 /* Primary Orange Buttons */
 .btn-paw-primary {
-  background-color: var(--orange);
-  border: 2px solid var(--orange);
+  background-color: var(--login-orange-btn);
+  border: 2px solid var(--login-orange-btn);
   color: var(--login-white);
   font-weight: 600;
   padding: 0.7rem 1.4rem;
@@ -161,6 +201,14 @@
   background-color: var(--login-orange-hover);
   border-color: var(--login-orange-hover);
   color: var(--login-white);
+}
+
+.btn-paw-primary:disabled {
+  background-color: #D7D9DF;
+  border-color: #D7D9DF;
+  color: #4A525D;
+  opacity: 1;
+  cursor: not-allowed;
 }
 
 .login-submit-btn {
@@ -204,7 +252,7 @@
 }
 
 .form-message.is-success {
-  color: var(--teal);
+  color: var(--login-teal-text);
 }
 
 /* Password Strength Meter (grey and empty by default) */
@@ -250,17 +298,17 @@
 }
 
 .strength-label.strength-medium {
-  color: var(--orange);
+  color: var(--login-orange-text);
 }
 
 .strength-label.strength-strong {
-  color: var(--teal);
+  color: var(--login-teal-text);
 }
 
 /* Logged-In View */
 .logged-in-badge {
   display: inline-block;
-  background-color: var(--teal);
+  background-color: var(--login-teal-text);
   color: var(--login-white);
   font-size: 0.82rem;
   font-weight: 700;
@@ -288,27 +336,32 @@
 /* Visible Keyboard Focus Outlines (Accessibility) */
 .login-card a:focus-visible,
 .login-card button:focus-visible,
-.login-card input:focus-visible {
+.login-card input:focus-visible,
+.login-card [tabindex]:focus-visible {
   outline: 3px solid var(--navy);
   outline-offset: 2px;
 }
 
-/* Mobile Layout (under 576px): full-width card and full-width buttons */
+.login-card .input-group .form-control:focus-visible,
+.login-card .input-group .btn:focus-visible {
+  position: relative;
+  z-index: 3;
+}
+
+/* Mobile Layout (under 576px): keep pets background visible around the card */
 @media (max-width: 575.98px) {
   .login-section {
-    padding: 1rem 0;
+    padding: 1.25rem 0;
   }
 
   .login-container {
-    padding-left: 0;
-    padding-right: 0;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
   }
 
   .login-card {
     max-width: 100%;
-    border-radius: 0;
-    border-left: none;
-    border-right: none;
+    border-radius: 1rem;
   }
 
   .login-card-body {

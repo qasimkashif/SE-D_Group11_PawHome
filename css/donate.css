@@ -14,8 +14,13 @@
 
   /* Local helper variables for the donate page */
   --donate-white: #FFFFFF;
-  --donate-orange-hover: #D46129;
+  --donate-orange-btn: #C45019;
+  --donate-orange-hover: #AD4312;
+  --donate-orange-text: #B94E1B;
+  --donate-teal-text: #18665E;
+  --donate-eyebrow: #FF9E6D;
   --donate-border: #DFDBD4;
+  --donate-input-border: #8B929E;
   --donate-muted: #5C6270;
   --donate-error: #C62828;
   --donate-shadow: rgba(43, 45, 66, 0.1);
@@ -47,7 +52,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--orange);
+  color: var(--donate-eyebrow);
   margin-bottom: 0.45rem;
 }
 
@@ -108,7 +113,7 @@
 
 .donate-freq-btn {
   background-color: var(--cream);
-  border: 2px solid var(--donate-border);
+  border: 2px solid var(--donate-input-border);
   color: var(--navy);
   font-weight: 600;
   padding: 0.65rem 1rem;
@@ -135,7 +140,7 @@
 
 .donate-preset-btn {
   background-color: var(--donate-white);
-  border: 2px solid var(--donate-border);
+  border: 2px solid var(--donate-input-border);
   color: var(--navy);
   font-weight: 700;
   padding: 0.75rem 0.5rem;
@@ -143,26 +148,32 @@
 }
 
 .donate-preset-btn:hover {
-  border-color: var(--orange);
-  color: var(--orange);
+  border-color: var(--donate-orange-text);
+  color: var(--donate-orange-text);
 }
 
 .donate-preset-btn.is-active {
-  background-color: var(--orange);
-  border-color: var(--orange);
+  background-color: var(--donate-orange-btn);
+  border-color: var(--donate-orange-btn);
+  color: var(--donate-white);
+}
+
+.donate-preset-btn.is-active:hover {
+  background-color: var(--donate-orange-hover);
+  border-color: var(--donate-orange-hover);
   color: var(--donate-white);
 }
 
 /* Custom Amount Input */
 .donate-currency-prefix {
   background-color: var(--cream);
-  border-color: var(--donate-border);
+  border-color: var(--donate-input-border);
   color: var(--navy);
   font-weight: 700;
 }
 
 .donate-amount-input {
-  border-color: var(--donate-border);
+  border-color: var(--donate-input-border);
   color: var(--navy);
   font-size: 1.05rem;
   font-weight: 600;
@@ -197,6 +208,11 @@
   min-height: 220px;
 }
 
+.donate-summary-empty {
+  color: var(--donate-muted);
+  font-size: 0.95rem;
+}
+
 .donate-summary-content {
   display: flex;
   flex-direction: column;
@@ -221,7 +237,7 @@
 .donate-summary-amount {
   font-size: 1.55rem;
   font-weight: 700;
-  color: var(--orange);
+  color: var(--donate-orange-text);
 }
 
 .donate-summary-frequency {
@@ -246,7 +262,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--teal);
+  color: var(--donate-teal-text);
   margin-bottom: 0.25rem;
 }
 
@@ -294,7 +310,7 @@
 .donate-impact-badge {
   display: inline-block;
   background-color: var(--cream);
-  color: var(--orange);
+  color: var(--donate-orange-text);
   font-size: 0.95rem;
   font-weight: 700;
   padding: 0.3rem 0.75rem;
@@ -317,9 +333,17 @@
 /* Visible Keyboard Focus Outlines (Accessibility) */
 .donate-page a:focus-visible,
 .donate-page button:focus-visible,
-.donate-page input:focus-visible {
+.donate-page input:focus-visible,
+.donate-page select:focus-visible,
+.donate-page [tabindex]:focus-visible {
   outline: 3px solid var(--navy);
   outline-offset: 2px;
+}
+
+.donate-input-group .form-control:focus-visible,
+.donate-input-group .btn:focus-visible {
+  position: relative;
+  z-index: 3;
 }
 
 /* Responsive Tweaks */
@@ -341,5 +365,9 @@
   .donate-card,
   .donate-summary-card {
     padding: 1.25rem;
+  }
+
+  .donate-summary-row {
+    flex-wrap: wrap;
   }
 }

@@ -46,11 +46,19 @@ function readFavouritesFromStorage() {
  * Writes the ph_favourites array back to storage.js or localStorage.
  */
 function saveFavouritesToStorage(ids) {
-  if (typeof saveFavourites === 'function') {
-    saveFavourites(ids);
-    return;
+  try {
+    if (typeof saveFavourites === 'function') {
+      saveFavourites(ids);
+    } else {
+      localStorage.setItem(FAVOURITES_KEY, JSON.stringify(ids));
+    }
+  } catch (error) {
+    // Ignore restricted storage errors
   }
-  localStorage.setItem(FAVOURITES_KEY, JSON.stringify(ids));
+
+  if (window.pawLayout && typeof window.pawLayout.updateFavouritesBadge === 'function') {
+    window.pawLayout.updateFavouritesBadge();
+  }
 }
 
 // --- Data & Formatting Helpers ---
@@ -157,6 +165,62 @@ function resolveImagePath(imagePath) {
 }
 
 /**
+ * Formats a pet's age from either pet.age or pet.ageMonths (used in data.js).
+ */
+function formatPetAge(pet) {
+  if (pet.age) {
+    return String(pet.age);
+  }
+  const months = Number(pet.ageMonths);
+  if (!Number.isFinite(months) || months < 0) {
+    return '';
+  }
+  if (months < 12) {
+    return months + (months === 1 ? ' month' : ' months');
+  }
+  const years = Math.floor(months / 12);
+  const remainder = months % 12;
+  if (remainder === 0) {
+    return years + (years === 1 ? ' year' : ' years');
+  }
+  return years + ' yr ' + remainder + ' mo';
+}
+
+/**
+ * Resolves a pet's location from pet.location or city/shelter fields in data.js.
+ */
+function getPetLocation(pet) {
+  if (pet.location) {
+    return String(pet.location);
+  }
+  if (pet.city && pet.shelter) {
+    return pet.city + ' — ' + pet.shelter;
+  }
+  return pet.city || pet.shelter || '';
+}
+
+/**
+ * Formats a pet's temperament whether stored as an array or string.
+ */
+function formatPetTemperament(pet) {
+  if (Array.isArray(pet.temperament)) {
+    return pet.temperament.length > 0 ? pet.temperament.join(', ') : '—';
+  }
+  return pet.temperament ? String(pet.temperament) : '—';
+}
+
+/**
+ * Attaches the shared missing-image placeholder handler when an image fails to load.
+ */
+function attachImageFallback(img) {
+  img.addEventListener('error', function () {
+    if (window.pawLayout && typeof window.pawLayout.handleImageError === 'function') {
+      window.pawLayout.handleImageError(img);
+    }
+  });
+}
+
+/**
  * Builds the Pet Details URL for a given pet ID.
  */
 function getPetDetailsUrl(petId) {
@@ -254,6 +318,7 @@ function createFavouriteCard(pet) {
   img.alt = (pet.name || 'Pet') + ' — ' + (pet.breed || pet.species || 'Adoptable pet');
   img.className = 'fav-card-img';
   img.loading = 'lazy';
+  attachImageFallback(img);
   imgLink.appendChild(img);
 
   const body = document.createElement('div');
@@ -286,13 +351,15 @@ function createFavouriteCard(pet) {
   const meta = document.createElement('p');
   meta.className = 'fav-card-meta';
   const breedPart = pet.breed ? pet.breed : (pet.species || '');
-  const agePart = pet.age ? ' • Age: ' + pet.age : '';
+  const petAge = formatPetAge(pet);
+  const agePart = petAge ? ' • Age: ' + petAge : '';
   meta.textContent = breedPart + agePart;
 
   // Location
+  const petLocation = getPetLocation(pet);
   const location = document.createElement('p');
   location.className = 'fav-card-location';
-  location.textContent = pet.location ? 'Location: ' + pet.location : '';
+  location.textContent = petLocation ? 'Location: ' + petLocation : '';
 
   // Compare checkbox + Remove button
   const actions = document.createElement('div');
@@ -330,7 +397,7 @@ function createFavouriteCard(pet) {
   body.appendChild(topRow);
   body.appendChild(title);
   body.appendChild(meta);
-  if (pet.location) {
+  if (petLocation) {
     body.appendChild(location);
   }
   body.appendChild(actions);
@@ -464,6 +531,7 @@ function handleOpenCompareModal() {
     thumb.src = resolveImagePath(pet.image);
     thumb.alt = (pet.name || 'Pet') + ' photo';
     thumb.className = 'fav-compare-thumb';
+    attachImageFallback(thumb);
 
     const link = document.createElement('a');
     link.href = getPetDetailsUrl(pet.id);
@@ -476,14 +544,14 @@ function handleOpenCompareModal() {
   });
   headEl.appendChild(headRow);
 
-  // Real fields from PETS: { id, name, species, breed, age, fee, image, location, temperament }
+  // Real fields from PETS: { id, name, species, breed, ageMonths, fee, image, city, shelter, temperament }
   const rows = [
     { label: 'Species', getValue: function (p) { return p.species || '—'; } },
     { label: 'Breed', getValue: function (p) { return p.breed || '—'; } },
-    { label: 'Age', getValue: function (p) { return p.age || '—'; } },
+    { label: 'Age', getValue: function (p) { return formatPetAge(p) || '—'; } },
     { label: 'Adoption Fee', getValue: function (p) { return formatFee(p.fee); } },
-    { label: 'Location', getValue: function (p) { return p.location || '—'; } },
-    { label: 'Temperament', getValue: function (p) { return p.temperament || '—'; } }
+    { label: 'Location', getValue: function (p) { return getPetLocation(p) || '—'; } },
+    { label: 'Temperament', getValue: function (p) { return formatPetTemperament(p); } }
   ];
 
   rows.forEach(function (rowDef) {

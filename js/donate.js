@@ -77,7 +77,11 @@ function readDonateDraft() {
     // Corrupted JSON falls through to reset below
   }
 
-  localStorage.setItem(DONATE_DRAFT_KEY, JSON.stringify(defaultDraft));
+  try {
+    localStorage.setItem(DONATE_DRAFT_KEY, JSON.stringify(defaultDraft));
+  } catch (error) {
+    // Ignore restricted storage errors
+  }
   return defaultDraft;
 }
 
@@ -89,7 +93,11 @@ function saveDonateDraft(amountText, frequency) {
     amount: amountText,
     frequency: frequency
   };
-  localStorage.setItem(DONATE_DRAFT_KEY, JSON.stringify(draft));
+  try {
+    localStorage.setItem(DONATE_DRAFT_KEY, JSON.stringify(draft));
+  } catch (error) {
+    // Ignore restricted storage errors
+  }
 }
 
 /**
@@ -142,7 +150,11 @@ function readDonations() {
       });
 
       if (validEntries.length !== parsed.length) {
-        localStorage.setItem(DONATIONS_STORAGE_KEY, JSON.stringify(validEntries));
+        try {
+          localStorage.setItem(DONATIONS_STORAGE_KEY, JSON.stringify(validEntries));
+        } catch (error) {
+          // Ignore restricted storage errors
+        }
       }
 
       return validEntries;
@@ -151,7 +163,11 @@ function readDonations() {
     // Corrupted JSON falls through to reset below
   }
 
-  localStorage.setItem(DONATIONS_STORAGE_KEY, JSON.stringify([]));
+  try {
+    localStorage.setItem(DONATIONS_STORAGE_KEY, JSON.stringify([]));
+  } catch (error) {
+    // Ignore restricted storage errors
+  }
   return [];
 }
 
@@ -161,7 +177,11 @@ function readDonations() {
 function saveDonation(entry) {
   const donations = readDonations();
   donations.push(entry);
-  localStorage.setItem(DONATIONS_STORAGE_KEY, JSON.stringify(donations));
+  try {
+    localStorage.setItem(DONATIONS_STORAGE_KEY, JSON.stringify(donations));
+  } catch (error) {
+    // Ignore restricted storage errors
+  }
 }
 
 // --- Formatting & Validation Helpers ---
@@ -388,6 +408,7 @@ function highlightMatchingPreset(amountStr) {
  * Clears the live summary card so it shows nothing when the amount is invalid or empty.
  */
 function clearSummaryCard() {
+  const emptyEl = document.getElementById('summary-empty');
   const contentEl = document.getElementById('summary-content');
   const amountEl = document.getElementById('summary-amount');
   const freqEl = document.getElementById('summary-frequency');
@@ -403,6 +424,9 @@ function clearSummaryCard() {
   matchRowEl.classList.add('d-none');
   matchBadgeEl.classList.toggle('d-none', !matchActive);
   contentEl.classList.add('d-none');
+  if (emptyEl) {
+    emptyEl.classList.remove('d-none');
+  }
 }
 
 /**
@@ -450,6 +474,7 @@ function updateDonationUI(showEmptyError) {
 
   setAmountError('');
 
+  const emptyEl = document.getElementById('summary-empty');
   const contentEl = document.getElementById('summary-content');
   const amountEl = document.getElementById('summary-amount');
   const freqEl = document.getElementById('summary-frequency');
@@ -475,6 +500,9 @@ function updateDonationUI(showEmptyError) {
     matchBadgeEl.classList.add('d-none');
   }
 
+  if (emptyEl) {
+    emptyEl.classList.add('d-none');
+  }
   contentEl.classList.remove('d-none');
   renderImpactFacts(impactDetails.matchedTier ? impactDetails.matchedTier.minAmount : null);
 }
@@ -675,6 +703,7 @@ function resetDonationFormState() {
   clearPresetHighlights();
   saveDonateDraft('', selectedFrequency);
   updateDonationUI(false);
+  prefillDonorFromUser();
 }
 
 // --- Event Handlers ---
@@ -753,12 +782,24 @@ function handleApplyCodeClick() {
 }
 
 /**
- * Clears any stale discount-code error while the user edits the input.
+ * Clears any stale discount-code error while the user edits the input,
+ * and clears an applied match if the user changes or erases the code.
  */
 function handleDiscountCodeInput() {
   const codeInput = document.getElementById('discount-code-input');
   const errorEl = document.getElementById('discount-code-error');
+  const badgeEl = document.getElementById('code-applied-badge');
+  const customInput = document.getElementById('custom-amount');
+
   setFieldError(codeInput, errorEl, '');
+
+  if (matchActive && codeInput && codeInput.value.trim().toUpperCase() !== MATCH_CODE) {
+    matchActive = false;
+    if (badgeEl) {
+      badgeEl.classList.add('d-none');
+    }
+    updateDonationUI(customInput && customInput.value.trim() !== '');
+  }
 }
 
 /**
@@ -865,6 +906,12 @@ function initDonatePage() {
   }
   if (codeInput) {
     codeInput.addEventListener('input', handleDiscountCodeInput);
+    codeInput.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        handleApplyCodeClick();
+      }
+    });
   }
 
   if (nameInput) {

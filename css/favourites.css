@@ -14,8 +14,14 @@
 
   /* Local helper colours for cards, borders, warnings, and muted text */
   --fav-white: #FFFFFF;
-  --fav-orange-hover: #D46129;
+  --fav-orange-btn: #C45019;
+  --fav-orange-hover: #AD4312;
+  --fav-orange-text: #B94E1B;
+  --fav-teal-btn: #1D786E;
+  --fav-teal-hover: #165E56;
+  --fav-teal-text: #18665E;
   --fav-border: #DFDBD4;
+  --fav-input-border: #8B929E;
   --fav-muted: #5C6270;
   --fav-warning-bg: #FFF3E0;
   --fav-warning-border: #E8743B;
@@ -61,7 +67,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--fav-teal-text);
   margin-bottom: 0.35rem;
 }
 
@@ -108,7 +114,7 @@
 }
 
 .fav-summary-fee {
-  color: var(--orange);
+  color: var(--fav-orange-text);
 }
 
 .fav-summary-divider {
@@ -146,7 +152,7 @@
 .fav-sort-select {
   width: auto;
   min-width: 190px;
-  border-color: var(--fav-border);
+  border-color: var(--fav-input-border);
   color: var(--navy);
   font-weight: 500;
 }
@@ -170,8 +176,8 @@
 
 /* Buttons */
 .btn-paw-primary {
-  background-color: var(--orange);
-  border: 2px solid var(--orange);
+  background-color: var(--fav-orange-btn);
+  border: 2px solid var(--fav-orange-btn);
   color: var(--fav-white);
   font-weight: 600;
   padding: 0.6rem 1.35rem;
@@ -200,8 +206,8 @@
 }
 
 .btn-paw-compare {
-  background-color: var(--teal);
-  border: 2px solid var(--teal);
+  background-color: var(--fav-teal-btn);
+  border: 2px solid var(--fav-teal-btn);
   color: var(--fav-white);
   font-weight: 600;
   padding: 0.55rem 1.2rem;
@@ -209,16 +215,16 @@
 }
 
 .btn-paw-compare:hover:not(:disabled) {
-  background-color: #21867A;
-  border-color: #21867A;
+  background-color: var(--fav-teal-hover);
+  border-color: var(--fav-teal-hover);
   color: var(--fav-white);
 }
 
 .btn-paw-compare:disabled {
-  background-color: #B8C4C2;
-  border-color: #B8C4C2;
-  color: var(--fav-white);
-  opacity: 0.85;
+  background-color: #E4E8E7;
+  border-color: #C7D0CE;
+  color: #4A525D;
+  opacity: 1;
   cursor: not-allowed;
 }
 
@@ -281,7 +287,7 @@
 .fav-species-badge {
   display: inline-block;
   background-color: rgba(42, 157, 143, 0.14);
-  color: var(--teal);
+  color: var(--fav-teal-text);
   font-size: 0.78rem;
   font-weight: 700;
   padding: 0.25rem 0.65rem;
@@ -291,7 +297,7 @@
 .fav-fee-text {
   font-size: 1rem;
   font-weight: 700;
-  color: var(--orange);
+  color: var(--fav-orange-text);
 }
 
 .fav-card-title {
@@ -306,7 +312,7 @@
 }
 
 .fav-card-title a:hover {
-  color: var(--orange);
+  color: var(--fav-orange-text);
   text-decoration: underline;
 }
 
@@ -328,6 +334,7 @@
   padding-top: 0.9rem;
   border-top: 1px solid var(--fav-border);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
@@ -342,13 +349,13 @@
 
 .fav-compare-check .form-check-input {
   margin-left: 0;
-  border-color: var(--fav-border);
+  border-color: var(--fav-input-border);
   cursor: pointer;
 }
 
 .fav-compare-check .form-check-input:checked {
-  background-color: var(--teal);
-  border-color: var(--teal);
+  background-color: var(--fav-teal-btn);
+  border-color: var(--fav-teal-btn);
 }
 
 .fav-compare-check .form-check-label {
@@ -428,11 +435,17 @@
 .fav-compare-table thead th {
   text-align: center;
   vertical-align: middle;
+  min-width: 120px;
 }
 
 .fav-compare-table thead th:first-child {
   text-align: left;
   width: 140px;
+  min-width: 120px;
+}
+
+.fav-compare-table tbody th[scope="row"] {
+  white-space: nowrap;
 }
 
 .fav-compare-thumb {
@@ -452,7 +465,7 @@
 }
 
 .fav-compare-pet-link:hover {
-  color: var(--orange);
+  color: var(--fav-orange-text);
   text-decoration: underline;
 }
 
@@ -460,8 +473,19 @@
 .fav-page a:focus-visible,
 .fav-page button:focus-visible,
 .fav-page select:focus-visible,
-.fav-page input:focus-visible {
+.fav-page input:focus-visible,
+.fav-page [tabindex]:focus-visible {
   outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.fav-card-img-link:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: -3px;
+}
+
+.fav-modal-header .btn-close:focus-visible {
+  outline: 3px solid var(--cream);
   outline-offset: 2px;
 }
 
@@ -477,6 +501,8 @@
 
   .fav-summary-box {
     width: 100%;
+    padding: 0.9rem 1rem;
+    gap: 0.75rem;
     justify-content: space-around;
   }
 
@@ -492,6 +518,8 @@
 
   .fav-sort-select {
     flex: 1;
+    min-width: 0;
+    width: 100%;
   }
 
   .fav-compare-group {

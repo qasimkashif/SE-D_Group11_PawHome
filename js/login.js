@@ -30,7 +30,11 @@ function getUsers() {
     // Corrupted JSON falls through to reset below
   }
 
-  localStorage.setItem(USERS_KEY, JSON.stringify([]));
+  try {
+    localStorage.setItem(USERS_KEY, JSON.stringify([]));
+  } catch (error) {
+    // Ignore restricted storage errors
+  }
   return [];
 }
 
@@ -38,7 +42,11 @@ function getUsers() {
  * Saves the updated accounts array into localStorage (ph_users).
  */
 function saveUsers(users) {
-  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  try {
+    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  } catch (error) {
+    // Ignore restricted storage errors
+  }
 }
 
 /**
@@ -59,7 +67,11 @@ function getCurrentUser() {
     // Ignore corrupted session data and treat as logged out
   }
 
-  localStorage.removeItem(CURRENT_USER_KEY);
+  try {
+    localStorage.removeItem(CURRENT_USER_KEY);
+  } catch (error) {
+    // Ignore restricted storage errors
+  }
   return null;
 }
 
@@ -71,28 +83,44 @@ function setCurrentUser(user) {
     name: user.name,
     email: user.email
   };
-  localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(sessionUser));
+  try {
+    localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(sessionUser));
+  } catch (error) {
+    // Ignore restricted storage errors
+  }
 }
 
 /**
  * Clears the current session from localStorage (ph_user).
  */
 function clearCurrentUser() {
-  localStorage.removeItem(CURRENT_USER_KEY);
+  try {
+    localStorage.removeItem(CURRENT_USER_KEY);
+  } catch (error) {
+    // Ignore restricted storage errors
+  }
 }
 
 /**
  * Reads or updates the remembered login email (ph_remember_email).
  */
 function getRememberedEmail() {
-  return localStorage.getItem(REMEMBER_EMAIL_KEY) || '';
+  try {
+    return localStorage.getItem(REMEMBER_EMAIL_KEY) || '';
+  } catch (error) {
+    return '';
+  }
 }
 
 function saveRememberedEmail(email, shouldRemember) {
-  if (shouldRemember && email) {
-    localStorage.setItem(REMEMBER_EMAIL_KEY, email);
-  } else {
-    localStorage.removeItem(REMEMBER_EMAIL_KEY);
+  try {
+    if (shouldRemember && email) {
+      localStorage.setItem(REMEMBER_EMAIL_KEY, email);
+    } else {
+      localStorage.removeItem(REMEMBER_EMAIL_KEY);
+    }
+  } catch (error) {
+    // Ignore restricted storage errors
   }
 }
 
@@ -106,6 +134,7 @@ function setFieldError(inputEl, errorEl, message) {
   errorEl.textContent = message;
   if (inputEl) {
     inputEl.classList.toggle('is-invalid-field', Boolean(message));
+    inputEl.setAttribute('aria-invalid', message ? 'true' : 'false');
   }
 }
 
@@ -366,6 +395,10 @@ function handleSignupSubmit(event) {
   document.getElementById('signup-form').reset();
   updateStrengthMeter();
 
+  if (window.pawLayout && typeof window.pawLayout.renderHeader === 'function') {
+    window.pawLayout.renderHeader();
+  }
+
   showLoggedInView(
     { name: newUser.name, email: newUser.email },
     'Account created! You are now signed in to Paw Home Islamabad.'
@@ -399,6 +432,9 @@ function handleLoginSubmit(event) {
   if (!email) {
     setFieldError(emailInput, emailError, 'Please enter your email address.');
     hasError = true;
+  } else if (!isValidEmail(email)) {
+    setFieldError(emailInput, emailError, 'Please enter a valid email address.');
+    hasError = true;
   }
 
   if (!password) {
@@ -424,6 +460,10 @@ function handleLoginSubmit(event) {
   saveRememberedEmail(email, rememberCheckbox.checked);
   setCurrentUser(matchedUser);
 
+  if (window.pawLayout && typeof window.pawLayout.renderHeader === 'function') {
+    window.pawLayout.renderHeader();
+  }
+
   passwordInput.value = '';
   showLoggedInView({ name: matchedUser.name, email: matchedUser.email });
 }
@@ -439,6 +479,10 @@ function handleLogout() {
   setFormMessage(document.getElementById('login-form-message'), '', '');
   setFormMessage(document.getElementById('signup-form-message'), '', '');
   updateStrengthMeter();
+
+  if (window.pawLayout && typeof window.pawLayout.renderHeader === 'function') {
+    window.pawLayout.renderHeader();
+  }
 
   showAuthView();
 }
