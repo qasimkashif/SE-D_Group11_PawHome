@@ -1,164 +1,140 @@
 /* ==========================================================================
-   Paw Home - About Page Script (js/about.js)
+   Paw Home - About Us Page Script
    ==========================================================================
-   1. Defines the STATS array and renders cards into #stats using .map().
-   2. Animates numbers from 0 to their target value when #stats scrolls into
-      view (via IntersectionObserver), or shows final numbers immediately if
-      the user prefers reduced motion.
+   Renders the impact statistics row from the STATS array using map(), and
+   animates each number counting up once the stats section scrolls into view.
    ========================================================================== */
 
 (function () {
-  // Stats data array: { label, value, suffix }
+  // Impact statistics data array (edit or add entries here without changing HTML)
   var STATS = [
-    { label: "Pets Adopted", value: 120, suffix: "" },
-    { label: "Partner Shelters", value: 6, suffix: "" },
-    { label: "Cities", value: 3, suffix: "" },
-    { label: "Volunteer Helpers", value: 85, suffix: "" }
+    { label: "Pets Rehomed", value: 185, suffix: "+" },
+    { label: "Partner Shelters", value: 7, suffix: "" },
+    { label: "Cities Covered", value: 3, suffix: "" },
+    { label: "Active Volunteers", value: 42, suffix: "+" }
   ];
 
-  // Track whether the count-up animation has already run once
   var hasAnimated = false;
 
   /**
-   * Checks if the user enabled "Reduce Motion" in their OS or browser settings.
-   * @returns {boolean}
-   */
-  function prefersReducedMotion() {
-    return (
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    );
-  }
-
-  /**
-   * Renders the STATS cards into #stats using Array.prototype.map().
+   * Renders the stat cards into #stats using Array.prototype.map().
    * Shows a fallback message if STATS is missing or empty.
    */
   function renderStats() {
-    var statsContainer = document.getElementById("stats");
-    if (!statsContainer) {
+    var container = document.getElementById("stats");
+    if (!container) {
       return;
     }
 
-    // Edge case: missing or empty STATS array
+    // Edge case: if STATS failed to load or is empty, show a clear fallback message
     if (!Array.isArray(STATS) || STATS.length === 0) {
-      statsContainer.innerHTML =
+      container.innerHTML =
         '<div class="col-12">' +
-        '<p class="mb-0 text-center">Impact statistics are currently unavailable.</p>' +
+        '<p class="text-center text-light mb-0">' +
+        "Impact statistics are currently unavailable. Please check back soon." +
+        "</p>" +
         "</div>";
       return;
     }
 
-    var startImmediately = prefersReducedMotion() || typeof IntersectionObserver !== "function";
-
-    // Build each Bootstrap grid card with .map()
-    var cardsHtml = STATS.map(function (stat, index) {
-      var suffix = stat.suffix ? String(stat.suffix) : "";
-      var initialDisplay = startImmediately ? String(stat.value) + suffix : "0" + suffix;
-
+    container.innerHTML = STATS.map(function (stat, index) {
+      var suffix = stat.suffix ? stat.suffix : "";
       return (
-        '<div class="col-12 col-md-6 col-lg-3">' +
-        '<article class="paw-card about-stat-card">' +
-        '<div class="paw-card-body justify-content-center">' +
-        '<p class="about-stat-number" data-stat-index="' +
+        '<div class="col-6 col-md-3">' +
+        '<div class="about-stat-card">' +
+        '<div class="about-stat-number" data-target="' +
+        stat.value +
+        '" data-suffix="' +
+        suffix +
+        '" id="stat-num-' +
         index +
-        '">' +
-        initialDisplay +
-        "</p>" +
-        '<h3 class="about-stat-label">' +
-        stat.label +
-        "</h3>" +
+        '">0' +
+        suffix +
         "</div>" +
-        "</article>" +
+        '<p class="about-stat-label">' +
+        stat.label +
+        "</p>" +
+        "</div>" +
         "</div>"
       );
     }).join("");
-
-    statsContainer.innerHTML = cardsHtml;
   }
 
   /**
-   * Smoothly animates a single stat element from 0 up to targetValue.
-   * @param {HTMLElement} element
-   * @param {number} targetValue
-   * @param {string} suffix
+   * Animates all rendered stat numbers from 0 up to their target value.
    */
-  function animateSingleStat(element, targetValue, suffix) {
-    var durationMs = 1000;
-    var startTime = null;
-
-    function step(timestamp) {
-      if (startTime === null) {
-        startTime = timestamp;
-      }
-      var elapsed = timestamp - startTime;
-      var progress = Math.min(elapsed / durationMs, 1);
-      var currentNumber = Math.round(progress * targetValue);
-
-      element.textContent = String(currentNumber) + suffix;
-
-      if (progress < 1) {
-        window.requestAnimationFrame(step);
-      } else {
-        element.textContent = String(targetValue) + suffix;
-      }
-    }
-
-    window.requestAnimationFrame(step);
-  }
-
-  /**
-   * Runs the count-up animation for every rendered stat card once.
-   */
-  function startCountUp() {
-    if (hasAnimated || !Array.isArray(STATS) || STATS.length === 0) {
+  function animateStats() {
+    if (hasAnimated) {
       return;
     }
     hasAnimated = true;
 
-    STATS.forEach(function (stat, index) {
-      var el = document.querySelector('[data-stat-index="' + index + '"]');
-      if (!el) {
+    var numbers = document.querySelectorAll("#stats .about-stat-number");
+    var prefersReducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    numbers.forEach(function (el) {
+      var target = Number(el.getAttribute("data-target")) || 0;
+      var suffix = el.getAttribute("data-suffix") || "";
+
+      // Respect users who prefer reduced motion by jumping straight to final number
+      if (prefersReducedMotion || target <= 0) {
+        el.textContent = target + suffix;
         return;
       }
-      var target = Number(stat.value) || 0;
-      var suffix = stat.suffix ? String(stat.suffix) : "";
-      animateSingleStat(el, target, suffix);
+
+      var duration = 900;
+      var startTime = null;
+
+      function step(timestamp) {
+        if (!startTime) {
+          startTime = timestamp;
+        }
+        var progress = Math.min((timestamp - startTime) / duration, 1);
+        var current = Math.round(progress * target);
+        el.textContent = current + suffix;
+
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          el.textContent = target + suffix;
+        }
+      }
+
+      window.requestAnimationFrame(step);
     });
   }
 
   /**
-   * Uses IntersectionObserver to start counting when #stats enters the screen.
+   * Triggers count-up when #stats becomes visible in the viewport.
    */
-  function observeStatsRow() {
-    var statsContainer = document.getElementById("stats");
-    if (!statsContainer || !Array.isArray(STATS) || STATS.length === 0) {
+  function setupScrollTrigger() {
+    var container = document.getElementById("stats");
+    if (!container || !Array.isArray(STATS) || STATS.length === 0) {
       return;
     }
 
-    // Respect reduced motion preference and older browsers without IntersectionObserver
-    if (prefersReducedMotion() || typeof IntersectionObserver !== "function") {
-      hasAnimated = true;
-      return;
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animateStats();
+              observer.disconnect();
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      observer.observe(container);
+    } else {
+      // Fallback for older browsers without IntersectionObserver
+      animateStats();
     }
-
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            startCountUp();
-            observer.unobserve(statsContainer);
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-
-    observer.observe(statsContainer);
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     renderStats();
-    observeStatsRow();
+    setupScrollTrigger();
   });
 })();

@@ -1,281 +1,364 @@
 /* ==========================================================================
-   Paw Home - How It Works Page Script (js/how-it-works.js)
+   Paw Home - How It Works Page Script
    ==========================================================================
-   Drives the 5-step adoption stepper from the STEPS array:
-   - Renders all 5 step buttons and the active step content panel.
-   - Supports clicking step buttons, Previous/Next buttons, and Left/Right
-     arrow keys when a step button is focused.
-   - Highlights the active step and marks completed steps with a teal tick.
+   1. 5-step interactive adoption stepper driven by the STEPS array.
+   2. First-year pet cost estimator driven by the COSTS lookup object.
    ========================================================================== */
 
 (function () {
-  // Ordered array of 5 adoption steps: { title, text, imageAlt, link }
+  // 5 adoption steps (Browse, Apply, Home Visit, Meet Your Pet, Take Home)
   var STEPS = [
     {
       title: "Browse",
-      text: "Explore dogs, cats, rabbits, and birds waiting at verified shelters in Islamabad, Rawalpindi, and Lahore. Filter by species, energy level, and vaccination status to find a good match for your home.",
-      imageAlt: "Illustration showing a visitor browsing adoptable pet profiles on Paw Home",
-      link: { label: "Browse Pets", href: "../pages/pets.html" }
+      heading: "1. Browse Verified Pet Profiles",
+      description:
+        "Explore dogs, cats, rabbits, and birds listed by partner shelters in Islamabad, Rawalpindi, and Lahore. Filter by species, city, and vaccination status to find a pet that suits your home.",
+      checklist: [
+        "Check age, energy level, and whether the pet is good with children.",
+        "Save your top matches to Favourites so you can compare them easily.",
+        "Review the shelter city and adoption fee listed on each profile."
+      ],
+      ctaLabel: "Browse Available Pets",
+      ctaHref: "pets.html"
     },
     {
       title: "Apply",
-      text: "Complete our short adoption application online with your household setup, daily routine, and CNIC details. Partner shelters usually review applications within 24 to 48 hours.",
-      imageAlt: "Illustration representing an online Paw Home adoption application form",
-      link: { label: "Go to Adoption Application", href: "../pages/adopt.html" }
+      heading: "2. Submit Your Adoption Application",
+      description:
+        "Once you choose a pet, fill out a short online adoption form sharing your household setup, daily routine, and prior experience with animals.",
+      checklist: [
+        "Confirm whether you live in an apartment or house with a fenced yard.",
+        "Share how many hours someone is home each day.",
+        "Expect a shelter coordinator call within 24 to 48 hours."
+      ],
+      ctaLabel: "Open Adoption Form",
+      ctaHref: "adopt.html"
     },
     {
       title: "Home Visit",
-      text: "A shelter coordinator checks that your indoor space, balcony mesh, or yard is safe for your chosen pet. For apartments and shared homes, they also confirm landlord or family approval.",
-      imageAlt: "Illustration of a shelter coordinator reviewing a pet-safe home environment",
-      link: null
+      heading: "3. Complete a Friendly Home Visit",
+      description:
+        "A volunteer from your city conducts a quick 20-minute visit (or video walkthrough) to make sure balconies, windows, gates, and resting areas are safe for your new pet.",
+      checklist: [
+        "Ensure balcony railings or terrace gaps are secured for cats and small dogs.",
+        "Prepare a quiet corner away from heavy traffic or loud appliances.",
+        "Ask the coordinator any questions about diet or local vets."
+      ],
+      ctaLabel: "Read Home Visit FAQs",
+      ctaHref: "faq.html"
     },
     {
       title: "Meet Your Pet",
-      text: "Visit the Islamabad or Rawalpindi partner shelter in person to spend quiet time with your shortlisted pet, ask caregivers about diet and habits, and make sure everyone bonds comfortably.",
-      imageAlt: "Illustration of an adopter meeting a friendly dog and cat at an Islamabad shelter",
-      link: null
+      heading: "4. Meet Your Pet at the Shelter",
+      description:
+        "Visit the partner shelter in Islamabad, Rawalpindi, or Lahore to spend relaxed one-on-one time with the pet and review their health card with the staff.",
+      checklist: [
+        "Bring family members who will live with the pet so everyone bonds early.",
+        "Check vaccination dates and deworming records in person.",
+        "Let the pet approach at its own pace with treats or a gentle toy."
+      ],
+      ctaLabel: "View Partner Shelters",
+      ctaHref: "shelters.html"
     },
     {
       title: "Take Home",
-      text: "Sign the adoption agreement, collect the pet's vaccination record, and bring your new companion home in a secure carrier or on a sturdy leash.",
-      imageAlt: "Illustration of a happy adopter taking their new pet home from the shelter",
-      link: null
+      heading: "5. Adoption Sign-Off & Take Home",
+      description:
+        "Sign the shelter adoption agreement, settle any applicable adoption fee, and bring your companion home in a safe carrier or on a sturdy leash.",
+      checklist: [
+        "Carry a secure pet carrier (cats/rabbits/birds) or harness and leash (dogs).",
+        "Keep the first 48 hours calm while your pet explores one room at a time.",
+        "Use our Care Guides for feeding routines and follow-up vet visits."
+      ],
+      ctaLabel: "Explore Care Guides",
+      ctaHref: "care-guides.html"
     }
   ];
 
-  // Zero-based index of the currently selected step (0 = Step 1)
-  var currentStep = 0;
+  // Monthly recurring & one-time setup rates in PKR by species and size
+  var COSTS = {
+    Dog: {
+      Small: { food: 4500, vet: 1500, accessories: 1000, starterKit: 6500, vaccine: 4000 },
+      Medium: { food: 7000, vet: 2000, accessories: 1200, starterKit: 8500, vaccine: 4500 },
+      Large: { food: 10500, vet: 2500, accessories: 1500, starterKit: 11000, vaccine: 5000 }
+    },
+    Cat: {
+      Small: { food: 3500, vet: 1200, accessories: 1000, starterKit: 5500, vaccine: 3500 },
+      Medium: { food: 4500, vet: 1400, accessories: 1200, starterKit: 6500, vaccine: 3500 },
+      Large: { food: 5500, vet: 1600, accessories: 1400, starterKit: 7500, vaccine: 4000 }
+    },
+    Rabbit: {
+      Small: { food: 1800, vet: 800, accessories: 700, starterKit: 4500, vaccine: 1500 },
+      Medium: { food: 2400, vet: 900, accessories: 800, starterKit: 5500, vaccine: 1500 },
+      Large: { food: 3000, vet: 1000, accessories: 900, starterKit: 6500, vaccine: 1800 }
+    },
+    Bird: {
+      Small: { food: 900, vet: 500, accessories: 500, starterKit: 4000, vaccine: 1000 },
+      Medium: { food: 1400, vet: 650, accessories: 700, starterKit: 6000, vaccine: 1200 },
+      Large: { food: 2200, vet: 850, accessories: 950, starterKit: 9000, vaccine: 1500 }
+    }
+  };
+
+  var currentStepIndex = 0;
 
   /**
-   * Changes the active step safely within bounds and re-renders the UI.
-   * @param {number} newIndex
-   * @param {boolean} [focusButton=false] - Focus the active step button after rendering.
+   * Formats a number in Pakistani Rupees, e.g. "Rs. 12,500".
+   * @param {number} amount
+   * @returns {string}
    */
-  function goToStep(newIndex, focusButton) {
-    if (!Array.isArray(STEPS) || STEPS.length === 0) {
-      return;
-    }
-    if (newIndex < 0 || newIndex >= STEPS.length) {
-      return;
-    }
-    currentStep = newIndex;
-    renderStepper();
-
-    if (focusButton) {
-      var activeBtn = document.querySelector('#stepper-buttons button[aria-current="step"]');
-      if (activeBtn) {
-        activeBtn.focus();
-      }
-    }
+  function formatRs(amount) {
+    return "Rs. " + Math.round(amount).toLocaleString("en-PK");
   }
 
   /**
-   * Renders the 5 step buttons into #stepper-buttons.
+   * Renders the 5 stepper buttons and binds click + keyboard arrow events.
    */
-  function renderStepButtons() {
-    var navContainer = document.getElementById("stepper-buttons");
-    if (!navContainer) {
+  function renderStepperButtons() {
+    var container = document.getElementById("stepper-buttons");
+    if (!container) {
       return;
     }
 
-    navContainer.innerHTML = "";
+    container.innerHTML = STEPS.map(function (step, index) {
+      var isActive = index === currentStepIndex;
+      return (
+        '<button type="button" class="step-btn' +
+        (isActive ? " is-active" : "") +
+        '" role="tab" id="step-tab-' +
+        index +
+        '" aria-selected="' +
+        isActive +
+        '" aria-controls="step-panel" data-step-index="' +
+        index +
+        '">' +
+        '<span class="step-num">' +
+        (index + 1) +
+        "</span>" +
+        "<span>" +
+        step.title +
+        "</span>" +
+        "</button>"
+      );
+    }).join("");
 
-    STEPS.forEach(function (step, index) {
-      var isActive = index === currentStep;
-      var isCompleted = index < currentStep;
-      var titleText = step && step.title ? step.title : "Step " + (index + 1);
-
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "hiw-step-btn";
-      if (isActive) {
-        btn.classList.add("is-active");
-        btn.setAttribute("aria-current", "step");
-      } else if (isCompleted) {
-        btn.classList.add("is-completed");
-      }
-
-      // Badge shows a teal tick for completed steps, or the step number otherwise
-      var badge = document.createElement("span");
-      badge.className = "hiw-step-badge";
-      badge.setAttribute("aria-hidden", "true");
-      badge.textContent = isCompleted ? "\u2713" : String(index + 1);
-
-      var label = document.createElement("span");
-      label.textContent = index + 1 + " " + titleText;
-
-      btn.appendChild(badge);
-      btn.appendChild(label);
-
-      // Click to jump directly to this step
+    var buttons = container.querySelectorAll(".step-btn");
+    buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        goToStep(index, false);
+        var idx = Number(btn.getAttribute("data-step-index"));
+        setActiveStep(idx, false);
       });
 
-      // Keyboard navigation with Left and Right arrow keys
+      // Allow Left/Right arrow keys (and Home/End) to move across steps
       btn.addEventListener("keydown", function (event) {
         if (event.key === "ArrowRight") {
           event.preventDefault();
-          if (index < STEPS.length - 1) {
-            goToStep(index + 1, true);
-          }
+          setActiveStep(Math.min(currentStepIndex + 1, STEPS.length - 1), true);
         } else if (event.key === "ArrowLeft") {
           event.preventDefault();
-          if (index > 0) {
-            goToStep(index - 1, true);
-          }
+          setActiveStep(Math.max(currentStepIndex - 1, 0), true);
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          setActiveStep(0, true);
+        } else if (event.key === "End") {
+          event.preventDefault();
+          setActiveStep(STEPS.length - 1, true);
         }
       });
-
-      navContainer.appendChild(btn);
     });
   }
 
   /**
-   * Renders the active step picture area, title, description, and optional link.
+   * Updates the active step content panel and Previous/Next button states.
+   * @param {number} index
+   * @param {boolean} moveFocus
    */
-  function renderStepPanel() {
+  function setActiveStep(index, moveFocus) {
+    if (index < 0 || index >= STEPS.length) {
+      return;
+    }
+    currentStepIndex = index;
+
+    var step = STEPS[currentStepIndex];
     var panel = document.getElementById("step-panel");
-    if (!panel) {
-      return;
-    }
-
-    // Fallback guard if STEPS is missing or empty
-    if (!Array.isArray(STEPS) || STEPS.length === 0) {
-      panel.innerHTML =
-        '<div class="paw-card-body"><p class="mb-0">Adoption steps are currently unavailable.</p></div>';
-      return;
-    }
-
-    var step = STEPS[currentStep] || {};
-    var safeTitle = step.title || "Adoption Step";
-    var safeText = step.text || "Details for this adoption step will be added soon.";
-    var safeAlt = step.imageAlt || "Visual placeholder for step " + (currentStep + 1);
-
-    panel.innerHTML = "";
-
-    var body = document.createElement("div");
-    body.className = "paw-card-body";
-
-    var row = document.createElement("div");
-    row.className = "row g-4 align-items-center";
-
-    // Left column: CSS picture placeholder with meaningful aria-label
-    var imgCol = document.createElement("div");
-    imgCol.className = "col-12 col-md-5";
-
-    var pictureBox = document.createElement("div");
-    pictureBox.className = "hiw-picture-box";
-    pictureBox.setAttribute("role", "img");
-    pictureBox.setAttribute("aria-label", safeAlt);
-
-    var picNumber = document.createElement("div");
-    picNumber.className = "hiw-picture-number";
-    picNumber.setAttribute("aria-hidden", "true");
-    picNumber.textContent = String(currentStep + 1);
-
-    var picLabel = document.createElement("p");
-    picLabel.className = "hiw-picture-label mb-0";
-    picLabel.textContent = safeAlt;
-
-    pictureBox.appendChild(picNumber);
-    pictureBox.appendChild(picLabel);
-    imgCol.appendChild(pictureBox);
-
-    // Right column: Step badge, heading, paragraph, and optional CTA link
-    var textCol = document.createElement("div");
-    textCol.className = "col-12 col-md-7";
-
-    var stepTag = document.createElement("span");
-    stepTag.className = "paw-badge paw-badge-orange mb-2";
-    stepTag.textContent = "Step " + (currentStep + 1) + " of " + STEPS.length;
-
-    var heading = document.createElement("h3");
-    heading.className = "h3 mb-2";
-    heading.textContent = safeTitle;
-
-    var paragraph = document.createElement("p");
-    paragraph.className = "mb-3";
-    paragraph.textContent = safeText;
-
-    textCol.appendChild(stepTag);
-    textCol.appendChild(heading);
-    textCol.appendChild(paragraph);
-
-    // Optional step action button (e.g., Step 1 -> pets.html, Step 2 -> adopt.html)
-    if (step.link && step.link.href && step.link.label) {
-      var ctaLink = document.createElement("a");
-      ctaLink.href = step.link.href;
-      ctaLink.className = "btn-paw-outline";
-      ctaLink.textContent = step.link.label;
-      textCol.appendChild(ctaLink);
-    }
-
-    row.appendChild(imgCol);
-    row.appendChild(textCol);
-    body.appendChild(row);
-    panel.appendChild(body);
-  }
-
-  /**
-   * Updates Previous button, progress label, and Next / Browse Pets slot.
-   */
-  function renderControls() {
-    var prevBtn = document.getElementById("prev-step-btn");
     var progressText = document.getElementById("step-progress-text");
-    var nextSlot = document.getElementById("next-step-slot");
+    var prevBtn = document.getElementById("prev-step-btn");
+    var nextBtn = document.getElementById("next-step-btn");
 
-    var total = Array.isArray(STEPS) ? STEPS.length : 0;
+    // Refresh active button state
+    var buttons = document.querySelectorAll("#stepper-buttons .step-btn");
+    buttons.forEach(function (btn, idx) {
+      var active = idx === currentStepIndex;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+      if (active && moveFocus) {
+        btn.focus();
+      }
+    });
 
-    if (prevBtn) {
-      prevBtn.disabled = currentStep <= 0 || total === 0;
+    if (panel) {
+      var checklistHtml = step.checklist
+        .map(function (item) {
+          return "<li>" + item + "</li>";
+        })
+        .join("");
+
+      panel.setAttribute("aria-labelledby", "step-tab-" + currentStepIndex);
+      panel.innerHTML =
+        '<span class="paw-badge paw-badge-orange mb-2">Step ' +
+        (currentStepIndex + 1) +
+        " of " +
+        STEPS.length +
+        "</span>" +
+        '<h3 class="paw-card-title fs-4 mb-2">' +
+        step.heading +
+        "</h3>" +
+        "<p class=\"mb-3\">" +
+        step.description +
+        "</p>" +
+        '<h4 class="h6 fw-bold mb-2">What to prepare:</h4>' +
+        '<ul class="step-checklist">' +
+        checklistHtml +
+        "</ul>" +
+        '<a href="' +
+        step.ctaHref +
+        '" class="btn-paw-outline">' +
+        step.ctaLabel +
+        "</a>";
     }
 
     if (progressText) {
-      progressText.textContent = total > 0 ? "Step " + (currentStep + 1) + " of " + total : "";
+      progressText.textContent = "Step " + (currentStepIndex + 1) + " of " + STEPS.length;
     }
 
-    if (nextSlot) {
-      nextSlot.innerHTML = "";
+    if (prevBtn) {
+      prevBtn.disabled = currentStepIndex === 0;
+    }
 
-      if (total > 0 && currentStep === total - 1) {
-        // On step 5 (final step), replace Next with a "Browse Pets" link
-        var browseLink = document.createElement("a");
-        browseLink.href = "../pages/pets.html";
-        browseLink.className = "btn-paw";
-        browseLink.textContent = "Browse Pets";
-        nextSlot.appendChild(browseLink);
-      } else {
-        var nextBtn = document.createElement("button");
-        nextBtn.type = "button";
-        nextBtn.className = "btn-paw";
-        nextBtn.textContent = "Next";
-        nextBtn.disabled = total === 0;
-        nextBtn.addEventListener("click", function () {
-          goToStep(currentStep + 1, false);
-        });
-        nextSlot.appendChild(nextBtn);
-      }
+    if (nextBtn) {
+      nextBtn.disabled = currentStepIndex === STEPS.length - 1;
     }
   }
 
   /**
-   * Re-renders the buttons, content panel, and Previous/Next controls together.
+   * Binds Previous/Next controls and global arrow-key navigation inside the stepper.
    */
-  function renderStepper() {
-    renderStepButtons();
-    renderStepPanel();
-    renderControls();
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
+  function setupStepperControls() {
     var prevBtn = document.getElementById("prev-step-btn");
+    var nextBtn = document.getElementById("next-step-btn");
+
     if (prevBtn) {
       prevBtn.addEventListener("click", function () {
-        goToStep(currentStep - 1, false);
+        setActiveStep(currentStepIndex - 1, false);
       });
     }
 
-    renderStepper();
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        setActiveStep(currentStepIndex + 1, false);
+      });
+    }
+  }
+
+  /**
+   * Handles submission of the First-Year Pet Cost Estimator form.
+   */
+  function setupCostEstimator() {
+    var form = document.getElementById("cost-estimator-form");
+    var speciesSelect = document.getElementById("est-species");
+    var sizeSelect = document.getElementById("est-size");
+    var vaccinatedCheckbox = document.getElementById("est-vaccinated");
+    var errorEl = document.getElementById("estimator-error");
+    var resultCard = document.getElementById("cost-result-card");
+    var placeholderCard = document.getElementById("cost-placeholder-card");
+    var resultHeading = document.getElementById("cost-result-heading");
+    var totalEl = document.getElementById("cost-total-amount");
+    var breakdownEl = document.getElementById("cost-breakdown");
+
+    if (!form || !speciesSelect || !sizeSelect) {
+      return;
+    }
+
+    // Clear inline error as soon as the user picks a species
+    speciesSelect.addEventListener("change", function () {
+      if (speciesSelect.value !== "") {
+        errorEl.textContent = "";
+        speciesSelect.removeAttribute("aria-invalid");
+      }
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var species = speciesSelect.value;
+      var size = sizeSelect.value || "Small";
+      var isAlreadyVaccinated = Boolean(vaccinatedCheckbox && vaccinatedCheckbox.checked);
+
+      // Edge case: no species selected -> show error and hide result card
+      if (!species || !COSTS[species] || !COSTS[species][size]) {
+        errorEl.textContent = "Please select a pet species before calculating.";
+        speciesSelect.setAttribute("aria-invalid", "true");
+        speciesSelect.focus();
+        if (resultCard) {
+          resultCard.classList.add("d-none");
+        }
+        if (placeholderCard) {
+          placeholderCard.classList.remove("d-none");
+        }
+        return;
+      }
+
+      errorEl.textContent = "";
+      speciesSelect.removeAttribute("aria-invalid");
+
+      var rates = COSTS[species][size];
+      var monthlyTotal = rates.food + rates.vet + rates.accessories;
+      var yearlyRecurring = monthlyTotal * 12;
+      var vaccineCost = isAlreadyVaccinated ? 0 : rates.vaccine;
+      var oneTimeTotal = rates.starterKit + vaccineCost;
+      var firstYearTotal = yearlyRecurring + oneTimeTotal;
+
+      if (resultHeading) {
+        resultHeading.textContent = size + " " + species + " — First-Year Estimate";
+      }
+      if (totalEl) {
+        totalEl.textContent = formatRs(firstYearTotal);
+      }
+
+      if (breakdownEl) {
+        breakdownEl.innerHTML =
+          "<li><span>Monthly Food</span><strong>" +
+          formatRs(rates.food) +
+          " / mo</strong></li>" +
+          "<li><span>Monthly Vet &amp; Checkups</span><strong>" +
+          formatRs(rates.vet) +
+          " / mo</strong></li>" +
+          "<li><span>Monthly Accessories &amp; Litter</span><strong>" +
+          formatRs(rates.accessories) +
+          " / mo</strong></li>" +
+          "<li><span>12-Month Recurring Subtotal</span><strong>" +
+          formatRs(yearlyRecurring) +
+          "</strong></li>" +
+          "<li><span>One-Time Starter Kit</span><strong>" +
+          formatRs(rates.starterKit) +
+          "</strong></li>" +
+          "<li><span>One-Time Initial Vaccination</span><strong>" +
+          (isAlreadyVaccinated ? "Rs. 0 (Already vaccinated)" : formatRs(vaccineCost)) +
+          "</strong></li>";
+      }
+
+      if (placeholderCard) {
+        placeholderCard.classList.add("d-none");
+      }
+      if (resultCard) {
+        resultCard.classList.remove("d-none");
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    renderStepperButtons();
+    setActiveStep(0, false);
+    setupStepperControls();
+    setupCostEstimator();
   });
 })();
