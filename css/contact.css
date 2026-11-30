@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Paw Home - Contact Page Styles (css/contact.css)
+   Uses theme variables from css/style.css (--orange, --navy, --cream, --teal, --red)
+   ========================================================================== */
+
+/* Inline error message spacing beneath each field */
+.contact-error {
+  min-height: 1.25rem;
+  margin: 0.35rem 0 0;
+}
+
+/* Red border and focus highlight on invalid touched fields */
+.contact-invalid {
+  border-color: var(--red);
+  box-shadow: 0 0 0 0.2rem rgba(214, 40, 40, 0.18);
+}
+
+.contact-invalid:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 0.22rem rgba(214, 40, 40, 0.25);
+}
+
+.contact-invalid:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+/* Live 0/300 character counter */
+.contact-char-counter {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: rgba(43, 45, 66, 0.78);
+  white-space: nowrap;
+}
+
+/* Turns red from 270 characters upwards */
+.contact-char-counter.is-limit-near {
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* Small "Draft saved" status indicator */
+.contact-draft-status {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* Disabled Send Message button state */
+.contact-submit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.contact-submit-btn:disabled:hover {
+  background-color: var(--orange);
+  border-color: var(--orange);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Right-side Islamabad info panel */
+.contact-info-panel {
+  border-top: 4px solid var(--orange);
+}
+
+.contact-info-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.contact-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(43, 45, 66, 0.1);
+}
+
+.contact-info-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.contact-info-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(43, 45, 66, 0.7);
+}
+
+.contact-info-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+
+.contact-info-link {
+  color: var(--orange-dark);
+  text-decoration: underline;
+}
+
+/* CSS placeholder block replacing a static map image */
+.contact-map-placeholder {
+  background: linear-gradient(135deg, var(--cream) 0%, #FFE8D4 100%);
+  border: 1.5px dashed rgba(43, 45, 66, 0.25);
+  border-radius: 0.85rem;
+  padding: 1.25rem 1rem;
+  text-align: center;
+}
+
+.contact-map-pin {
+  display: inline-block;
+  background-color: var(--orange);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.contact-map-title {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.contact-map-subtitle {
+  font-size: 0.9rem;
+  color: rgba(43, 45, 66, 0.78);
+}
+
+.contact-quick-btn {
+  padding: 0.45rem 1rem;
+  font-size: 0.92rem;
+}
+
+/* Success modal styling */
+.contact-modal-content {
+  border-radius: 1rem;
+  border: 1px solid rgba(43, 45, 66, 0.12);
+}
+
+/* Mobile responsiveness (tested at 576px and 360px) */
+@media (max-width: 576px) {
+  .contact-submit-btn {
+    width: 100%;
+  }
+
+  .contact-quick-btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}
