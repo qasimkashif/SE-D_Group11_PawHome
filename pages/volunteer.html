@@ -22,85 +22,63 @@
   <div id="site-header"></div>
 
   <main id="main" tabindex="-1">
-    <!-- Hero Intro Section (single h1 on the page) -->
+    <!-- 1. Hero Section (single h1 on the page) -->
     <section class="paw-hero" aria-labelledby="volunteer-heading">
       <div class="container">
-        <div class="row g-4 align-items-center">
-          <div class="col-12 col-lg-7">
-            <span class="paw-hero-eyebrow">Islamabad Rescue Community</span>
-            <h1 id="volunteer-heading" class="paw-hero-title">Volunteer with Paw Home</h1>
-            <p class="paw-hero-subtitle">
-              Give a few hours a week to help rescued dogs, cats, rabbits, and birds across
-              Islamabad, Rawalpindi, and Lahore get ready for their forever families.
-            </p>
-            <div class="paw-hero-actions">
-              <a href="#volunteer-signup-section" class="btn-paw">Apply to Volunteer</a>
-              <a href="../pages/pets.html" class="btn-paw-outline">Browse Pets</a>
-            </div>
-          </div>
-
-          <div class="col-12 col-lg-5">
-            <!-- Verified existing image in images/about/ with safe layout fallback -->
-            <div class="volunteer-hero-media">
-              <img
-                src="../images/about/rescue-team.jpg"
-                alt="Volunteer kneeling outdoors to care for a rescued puppy"
-                class="volunteer-hero-img"
-                onerror="this.onerror=null; pawLayout.handleImageError(this);"
-              >
-            </div>
-          </div>
-        </div>
+        <span class="paw-hero-eyebrow">Paw Home Islamabad</span>
+        <h1 id="volunteer-heading" class="paw-hero-title">Give a few hours</h1>
+        <p class="paw-hero-subtitle mb-0">
+          Help rescued dogs, cats, rabbits, and birds at partner shelters across Islamabad.
+          Pick a volunteer role below and sign up for the days that fit your schedule.
+        </p>
       </div>
     </section>
 
-    <!-- Volunteer Roles Section (rendered from VOLUNTEER_ROLES array in js/volunteer.js) -->
+    <!-- 2. Three Role Cards (rendered from ROLES array in ../js/volunteer.js) -->
     <section class="paw-section" aria-labelledby="roles-heading">
       <div class="container">
-        <h2 id="roles-heading" class="paw-section-title">Ways You Can Help</h2>
+        <h2 id="roles-heading" class="paw-section-title">Volunteer Roles</h2>
         <p class="paw-section-subtitle">
-          Pick a volunteer role that fits your weekly schedule. Click any card below to select it
-          in the application form.
+          Click any role card to select that role in the sign-up form below.
         </p>
 
-        <!-- Populated dynamically by ../js/volunteer.js -->
-        <div id="volunteer-roles-grid" class="row g-4"></div>
+        <!-- Role cards are injected here by ../js/volunteer.js -->
+        <div id="role-cards" class="row g-4"></div>
       </div>
     </section>
 
-    <!-- Signup Form (left) + Islamabad Guidelines & Saved Applications (right) -->
+    <!-- 3. Volunteer Sign-Up Form -->
     <section
       id="volunteer-signup-section"
       class="paw-section pt-0"
-      aria-labelledby="signup-form-heading"
+      aria-labelledby="signup-heading"
     >
       <div class="container">
-        <div class="row g-4 align-items-start">
-          <!-- Left Column: Volunteer Signup Form -->
-          <div class="col-12 col-lg-7">
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-8">
             <div class="paw-card">
               <div class="paw-card-body">
-                <span class="paw-badge paw-badge-orange align-self-start mb-2">Join the Team</span>
-                <h2 id="signup-form-heading" class="paw-section-title fs-4">
-                  Volunteer Application Form
+                <span class="paw-badge paw-badge-orange align-self-start mb-2">Join Us</span>
+                <h2 id="signup-heading" class="paw-section-title fs-4 mb-1">
+                  Volunteer Sign-Up
                 </h2>
-                <p class="paw-card-meta">
-                  Fields marked with an asterisk (*) are required. Applications are saved locally in
-                  your browser for quick review.
+                <p class="paw-card-meta mb-4">
+                  Fields marked with * are required. Only the details you submit below are saved
+                  in this browser.
                 </p>
 
                 <form id="volunteer-form" novalidate>
                   <div class="row g-3">
-                    <!-- Full Name -->
+                    <!-- Name -->
                     <div class="col-12 col-md-6">
                       <div class="paw-form-group mb-0">
-                        <label for="vol-name" class="paw-label">Full Name *</label>
+                        <label for="vol-name" class="paw-label">Name *</label>
                         <input
                           type="text"
                           id="vol-name"
                           name="name"
                           class="paw-input"
-                          placeholder="e.g. Saad Mahmood"
+                          placeholder="e.g. Ayesha Tariq"
                           autocomplete="name"
                           required
                           aria-describedby="vol-name-error"
@@ -112,13 +90,13 @@
                     <!-- Email -->
                     <div class="col-12 col-md-6">
                       <div class="paw-form-group mb-0">
-                        <label for="vol-email" class="paw-label">Email Address *</label>
+                        <label for="vol-email" class="paw-label">Email *</label>
                         <input
                           type="email"
                           id="vol-email"
                           name="email"
                           class="paw-input"
-                          placeholder="e.g. saad@example.com"
+                          placeholder="e.g. ayesha@example.com"
                           autocomplete="email"
                           required
                           aria-describedby="vol-email-error"
@@ -127,48 +105,29 @@
                       </div>
                     </div>
 
-                    <!-- Phone -->
+                    <!-- Phone (format: 03XX-XXXXXXX) -->
                     <div class="col-12 col-md-6">
                       <div class="paw-form-group mb-0">
-                        <label for="vol-phone" class="paw-label">Phone Number *</label>
+                        <label for="vol-phone" class="paw-label">Phone *</label>
                         <input
                           type="tel"
                           id="vol-phone"
                           name="phone"
                           class="paw-input"
-                          placeholder="e.g. 0300-1234567"
+                          placeholder="0300-1234567"
                           autocomplete="tel"
                           required
-                          aria-describedby="vol-phone-error"
+                          aria-describedby="vol-phone-hint vol-phone-error"
                         >
+                        <p id="vol-phone-hint" class="vol-hint mb-0">Format: 03XX-XXXXXXX</p>
                         <p id="vol-phone-error" class="error-text vol-error" aria-live="polite"></p>
                       </div>
                     </div>
 
-                    <!-- City -->
+                    <!-- Role Select -->
                     <div class="col-12 col-md-6">
                       <div class="paw-form-group mb-0">
-                        <label for="vol-city" class="paw-label">City *</label>
-                        <select
-                          id="vol-city"
-                          name="city"
-                          class="paw-select"
-                          required
-                          aria-describedby="vol-city-error"
-                        >
-                          <option value="">-- Choose your city --</option>
-                          <option value="Islamabad">Islamabad</option>
-                          <option value="Rawalpindi">Rawalpindi</option>
-                          <option value="Lahore">Lahore</option>
-                        </select>
-                        <p id="vol-city-error" class="error-text vol-error" aria-live="polite"></p>
-                      </div>
-                    </div>
-
-                    <!-- Preferred Role -->
-                    <div class="col-12 col-md-6">
-                      <div class="paw-form-group mb-0">
-                        <label for="vol-role" class="paw-label">Preferred Role *</label>
+                        <label for="vol-role" class="paw-label">Role *</label>
                         <select
                           id="vol-role"
                           name="role"
@@ -176,142 +135,103 @@
                           required
                           aria-describedby="vol-role-error"
                         >
-                          <option value="">-- Select a volunteer role --</option>
-                          <option value="Shelter Care Helper">Shelter Care Helper</option>
-                          <option value="Foster Parent">Foster Parent</option>
-                          <option value="Pet Transport Volunteer">Pet Transport Volunteer</option>
-                          <option value="Home Visit Coordinator">Home Visit Coordinator</option>
+                          <option value="">-- Choose a role --</option>
+                          <option value="Dog walker">Dog walker</option>
+                          <option value="Foster home">Foster home</option>
+                          <option value="Event helper">Event helper</option>
                         </select>
                         <p id="vol-role-error" class="error-text vol-error" aria-live="polite"></p>
                       </div>
                     </div>
 
-                    <!-- Availability -->
-                    <div class="col-12 col-md-6">
-                      <div class="paw-form-group mb-0">
-                        <label for="vol-availability" class="paw-label">Availability *</label>
-                        <select
-                          id="vol-availability"
-                          name="availability"
-                          class="paw-select"
-                          required
-                          aria-describedby="vol-availability-error"
-                        >
-                          <option value="">-- Choose availability --</option>
-                          <option value="Weekends (Sat - Sun)">Weekends (Sat - Sun)</option>
-                          <option value="Weekdays (Mon - Fri)">Weekdays (Mon - Fri)</option>
-                          <option value="Flexible Schedule">Flexible Schedule</option>
-                        </select>
-                        <p id="vol-availability-error" class="error-text vol-error" aria-live="polite"></p>
-                      </div>
+                    <!-- Availability Checkboxes (Mon to Sun inside fieldset + legend) -->
+                    <div class="col-12">
+                      <fieldset
+                        id="vol-days-fieldset"
+                        class="vol-days-fieldset"
+                        aria-describedby="vol-days-error"
+                      >
+                        <legend class="paw-label mb-2">Availability (Mon to Sun) *</legend>
+                        <div class="vol-days-grid">
+                          <label class="vol-day-option" for="day-mon">
+                            <input type="checkbox" id="day-mon" name="days" value="Mon" class="vol-day-check">
+                            <span>Mon</span>
+                          </label>
+                          <label class="vol-day-option" for="day-tue">
+                            <input type="checkbox" id="day-tue" name="days" value="Tue" class="vol-day-check">
+                            <span>Tue</span>
+                          </label>
+                          <label class="vol-day-option" for="day-wed">
+                            <input type="checkbox" id="day-wed" name="days" value="Wed" class="vol-day-check">
+                            <span>Wed</span>
+                          </label>
+                          <label class="vol-day-option" for="day-thu">
+                            <input type="checkbox" id="day-thu" name="days" value="Thu" class="vol-day-check">
+                            <span>Thu</span>
+                          </label>
+                          <label class="vol-day-option" for="day-fri">
+                            <input type="checkbox" id="day-fri" name="days" value="Fri" class="vol-day-check">
+                            <span>Fri</span>
+                          </label>
+                          <label class="vol-day-option" for="day-sat">
+                            <input type="checkbox" id="day-sat" name="days" value="Sat" class="vol-day-check">
+                            <span>Sat</span>
+                          </label>
+                          <label class="vol-day-option" for="day-sun">
+                            <input type="checkbox" id="day-sun" name="days" value="Sun" class="vol-day-check">
+                            <span>Sun</span>
+                          </label>
+                        </div>
+                        <p id="vol-days-error" class="error-text vol-error" aria-live="polite"></p>
+                      </fieldset>
                     </div>
 
-                    <!-- Motivation / Experience -->
+                    <!-- Experience Textarea -->
                     <div class="col-12">
                       <div class="paw-form-group mb-0">
-                        <div class="d-flex justify-content-between align-items-baseline gap-2">
-                          <label for="vol-notes" class="paw-label mb-1">
-                            Why would you like to volunteer? *
-                            <span class="text-muted fw-normal">(15 to 250 characters)</span>
-                          </label>
-                          <span id="vol-notes-counter" class="vol-char-counter" aria-live="polite">
-                            0/250
-                          </span>
-                        </div>
+                        <label for="vol-experience" class="paw-label">Experience (optional)</label>
                         <textarea
-                          id="vol-notes"
-                          name="notes"
+                          id="vol-experience"
+                          name="experience"
                           class="paw-textarea"
-                          maxlength="250"
-                          placeholder="Share any experience with pets, your Islamabad sector, or transport availability..."
-                          required
-                          aria-describedby="vol-notes-counter vol-notes-error"
+                          placeholder="Share any past pet care or shelter experience..."
                         ></textarea>
-                        <p id="vol-notes-error" class="error-text vol-error" aria-live="polite"></p>
                       </div>
                     </div>
                   </div>
 
-                  <!-- Success message banner (shown after valid submit) -->
+                  <!-- Duplicate email warning (shown when email already exists in ph_volunteers) -->
                   <div
-                    id="volunteer-success"
-                    class="vol-success-alert mt-3 d-none"
+                    id="vol-duplicate-warning"
+                    class="vol-alert vol-alert-warning mt-3 d-none"
+                    role="alert"
+                    aria-live="polite"
+                  ></div>
+
+                  <!-- Confirmation message (shown on valid submit) -->
+                  <div
+                    id="vol-success-message"
+                    class="vol-alert vol-alert-success mt-3 d-none"
                     role="status"
                     aria-live="polite"
                   ></div>
 
-                  <div class="mt-3">
-                    <button type="submit" id="volunteer-submit-btn" class="btn-paw vol-submit-btn">
-                      Submit Volunteer Application
+                  <!-- Submit Button -->
+                  <div class="mt-4">
+                    <button type="submit" id="vol-submit-btn" class="btn-paw vol-submit-btn">
+                      Sign Up
                     </button>
                   </div>
                 </form>
               </div>
             </div>
           </div>
-
-          <!-- Right Column: Volunteer Guidelines + Saved Applications List -->
-          <div class="col-12 col-lg-5">
-            <aside class="d-flex flex-column gap-4" aria-label="Volunteer guidelines and saved applications">
-              <!-- Guidelines Card with CSS Placeholder Block -->
-              <div class="paw-card vol-info-card">
-                <div class="paw-card-body">
-                  <span class="paw-badge paw-badge-teal align-self-start mb-2">Before You Start</span>
-                  <h2 class="paw-section-title fs-4 mb-2">Islamabad Orientation</h2>
-                  <p class="paw-card-meta mb-3">
-                    New volunteers attend a short 30-minute safety briefing at our Sector F-7/2
-                    hub before their first shift.
-                  </p>
-
-                  <!-- Simple CSS placeholder block (no external image file required) -->
-                  <div
-                    class="vol-orientation-placeholder mb-3"
-                    role="img"
-                    aria-label="Paw Home Islamabad volunteer orientation schedule: Saturdays 11 AM at Sector F-7/2"
-                  >
-                    <span class="paw-badge paw-badge-orange mb-1">Every Saturday &middot; 11:00 AM</span>
-                    <p class="fw-bold mb-0">Sector F-7/2 Orientation Hub</p>
-                    <p class="small text-muted mb-0">Minimum age 18 &middot; Student-friendly hours</p>
-                  </div>
-
-                  <div class="d-flex flex-wrap gap-2">
-                    <a href="../pages/contact.html" class="btn-paw-outline vol-link-btn">Contact Team</a>
-                    <a href="../pages/success-stories.html" class="btn-paw-outline vol-link-btn">
-                      Success Stories
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Saved Volunteer Applications (persisted in localStorage 'ph_volunteers') -->
-              <div class="paw-card">
-                <div class="paw-card-body">
-                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
-                    <h2 class="paw-section-title fs-5 mb-0">
-                      Saved Applications
-                      <span class="paw-badge paw-badge-navy ms-1" id="vol-saved-count">0</span>
-                    </h2>
-                    <button
-                      type="button"
-                      id="vol-clear-all-btn"
-                      class="vol-clear-btn d-none"
-                    >
-                      Clear All
-                    </button>
-                  </div>
-                  <p class="paw-card-meta mb-3">
-                    Your submitted volunteer applications are stored in this browser.
-                  </p>
-
-                  <!-- Populated dynamically by ../js/volunteer.js -->
-                  <div id="volunteer-saved-list" aria-live="polite"></div>
-                </div>
-              </div>
-            </aside>
-          </div>
         </div>
       </div>
     </section>
+
+    <!-- 4. Empty "Impact calculator" section reserved for later -->
+    <section id="impact-calculator" class="paw-section pt-0" aria-label="Impact calculator"></section>
   </main>
 
   <!-- Shared footer injected by ../js/layout.js -->
@@ -319,7 +239,7 @@
 
   <!-- Bootstrap 5 JS Bundle (CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- Paw Home Shared Scripts + Page Script -->
+  <!-- Paw Home Shared Scripts + Volunteer Page Script -->
   <script src="../js/data.js"></script>
   <script src="../js/storage.js"></script>
   <script src="../js/layout.js"></script>

@@ -1,60 +1,63 @@
 /* ==========================================================================
    Paw Home - Volunteer Page Styles (css/volunteer.css)
-   Uses theme variables from css/style.css (--orange, --navy, --cream, --teal, --red)
+   Uses theme variables from css/style.css (--orange, --navy, --cream, --teal)
    ========================================================================== */
 
-/* Hero photo container */
-.volunteer-hero-media {
-  border-radius: 1rem;
-  overflow: hidden;
-  border: 1px solid rgba(43, 45, 66, 0.12);
-  box-shadow: 0 10px 28px rgba(43, 45, 66, 0.12);
-  background-color: var(--gray);
-  aspect-ratio: 4 / 3;
-}
-
-.volunteer-hero-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* Role cards */
+/* Clickable role cards rendered from ROLES */
 .vol-role-card {
+  cursor: pointer;
+  border: 2px solid rgba(43, 45, 66, 0.1);
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
-.vol-role-card.is-selected {
-  border: 2px solid var(--orange);
-  box-shadow: 0 10px 26px rgba(232, 116, 59, 0.16);
+.vol-role-card:hover {
+  border-color: var(--orange);
 }
 
-/* CSS placeholder block inside each role card (replaces missing icon images) */
+.vol-role-card.is-selected {
+  border-color: var(--orange);
+  background-color: var(--cream);
+  box-shadow: 0 10px 26px rgba(232, 116, 59, 0.18);
+}
+
+.vol-role-card:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* CSS placeholder block inside each role card (no missing image files) */
 .vol-role-badge-block {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 0.85rem;
-  background: linear-gradient(135deg, var(--cream) 0%, #FFE8D4 100%);
-  border: 1.5px solid rgba(232, 116, 59, 0.3);
+  width: 48px;
+  height: 48px;
+  border-radius: 0.75rem;
+  background-color: rgba(232, 116, 59, 0.14);
   color: var(--orange-dark);
   font-weight: 800;
-  font-size: 1rem;
-  margin-bottom: 0.9rem;
+  font-size: 0.95rem;
+  margin-bottom: 0.85rem;
 }
 
-.vol-role-btn {
-  padding: 0.45rem 1rem;
-  font-size: 0.9rem;
+.vol-role-select-hint {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--orange-dark);
+  margin-top: auto;
+  margin-bottom: 0;
 }
 
-/* Form validation & character counter */
+/* Form helper text and inline validation */
+.vol-hint {
+  font-size: 0.84rem;
+  color: rgba(43, 45, 66, 0.72);
+  margin-top: 0.25rem;
+}
+
 .vol-error {
-  min-height: 1.15rem;
-  margin: 0.3rem 0 0;
+  min-height: 1.2rem;
+  margin: 0.28rem 0 0;
 }
 
 .vol-invalid {
@@ -64,109 +67,84 @@
 
 .vol-invalid:focus {
   border-color: var(--red);
-  box-shadow: 0 0 0 0.22rem rgba(214, 40, 40, 0.24);
+  box-shadow: 0 0 0 0.22rem rgba(214, 40, 40, 0.25);
 }
 
-.vol-char-counter {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: rgba(43, 45, 66, 0.78);
-  white-space: nowrap;
-}
-
-.vol-char-counter.is-limit-near {
-  color: var(--red);
-  font-weight: 700;
-}
-
-.vol-success-alert {
-  background-color: rgba(42, 157, 143, 0.12);
-  border: 1.5px solid var(--teal);
+/* Fieldset and availability checkboxes (Mon to Sun) */
+.vol-days-fieldset {
+  border: 1.5px solid rgba(43, 45, 66, 0.18);
   border-radius: 0.75rem;
-  padding: 0.9rem 1rem;
-  color: var(--navy);
-  font-weight: 600;
+  padding: 0.9rem 1rem 0.65rem;
+  margin: 0;
+  background-color: var(--white);
 }
 
-/* Sidebar info card & CSS orientation placeholder block */
-.vol-info-card {
-  border-top: 4px solid var(--teal);
+.vol-days-fieldset.vol-invalid {
+  border-color: var(--red);
 }
 
-.vol-orientation-placeholder {
-  background: linear-gradient(135deg, var(--cream) 0%, #FFE8D4 100%);
-  border: 1.5px dashed rgba(43, 45, 66, 0.25);
-  border-radius: 0.85rem;
-  padding: 1.1rem;
-  text-align: center;
+.vol-days-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-.vol-link-btn {
-  padding: 0.42rem 0.95rem;
-  font-size: 0.9rem;
-}
-
-/* Saved volunteer applications list */
-.vol-saved-item {
-  background-color: var(--cream);
-  border: 1px solid rgba(43, 45, 66, 0.12);
-  border-radius: 0.85rem;
-  padding: 0.85rem 1rem;
-}
-
-.vol-saved-item + .vol-saved-item {
-  margin-top: 0.75rem;
-}
-
-.vol-saved-name {
-  font-weight: 700;
-  color: var(--navy);
-  margin-bottom: 0.2rem;
-}
-
-.vol-saved-meta {
-  font-size: 0.88rem;
-  color: rgba(43, 45, 66, 0.78);
-  margin-bottom: 0.5rem;
-}
-
-.vol-remove-btn,
-.vol-clear-btn {
-  background: none;
-  border: 1px solid rgba(214, 40, 40, 0.4);
-  color: var(--red);
+.vol-day-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.8rem;
+  border: 1.5px solid rgba(43, 45, 66, 0.2);
   border-radius: 999px;
-  padding: 0.22rem 0.7rem;
-  font-size: 0.82rem;
+  background-color: var(--cream);
+  color: var(--navy);
+  font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  user-select: none;
 }
 
-.vol-remove-btn:hover,
-.vol-clear-btn:hover {
-  background-color: var(--red);
+.vol-day-option:has(.vol-day-check:checked) {
+  background-color: var(--orange);
+  border-color: var(--orange);
   color: var(--white);
 }
 
-.vol-empty-state {
-  background-color: var(--cream);
-  border: 1.5px dashed rgba(43, 45, 66, 0.2);
-  border-radius: 0.85rem;
-  padding: 1.1rem;
-  text-align: center;
-  font-size: 0.92rem;
-  color: rgba(43, 45, 66, 0.78);
+.vol-day-check {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--navy);
+  cursor: pointer;
 }
 
-/* Mobile polish */
+/* Feedback banners (duplicate warning + confirmation) */
+.vol-alert {
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.vol-alert-success {
+  background-color: rgba(42, 157, 143, 0.12);
+  border: 1.5px solid var(--teal);
+}
+
+.vol-alert-warning {
+  background-color: rgba(214, 40, 40, 0.08);
+  border: 1.5px solid var(--red);
+  color: var(--red);
+}
+
+/* Mobile responsiveness down to 360px */
 @media (max-width: 575.98px) {
   .vol-submit-btn {
     width: 100%;
   }
 
-  .vol-link-btn {
-    flex: 1 1 auto;
-    text-align: center;
+  .vol-day-option {
+    flex: 1 1 calc(33.333% - 0.5rem);
+    justify-content: center;
+    padding: 0.45rem 0.5rem;
   }
 }

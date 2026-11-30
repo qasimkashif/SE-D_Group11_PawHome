@@ -1,478 +1,376 @@
 /* ==========================================================================
    Paw Home - Volunteer Page Script (js/volunteer.js)
    ==========================================================================
-   Handles:
-     1. Rendering the 4 volunteer roles from the VOLUNTEER_ROLES array
-     2. Clicking a role card pre-selects that role in the signup form
-     3. Validating Name, Email, Phone, City, Role, Availability, and Notes
-     4. Live 0/250 character counter on the motivation textarea
-     5. Saving, displaying, and withdrawing applications in localStorage
-        under 'ph_volunteers' using storage.js helpers (getItem, setItem, removeItem)
+   1. Renders 3 role cards from ROLES = [{ name, description, time }]
+   2. Clicking a role card selects that role in the Role dropdown
+   3. Validates Name, Email, Phone (03XX-XXXXXXX), Role, and Mon-Sun days
+   4. Prevents duplicate sign-ups by checking existing emails in ph_volunteers
+   5. Saves valid sign-ups into localStorage key 'ph_volunteers' via storage.js
+      and resets corrupted or missing JSON back to []
    ========================================================================== */
 
 (function () {
-  var VOLUNTEERS_KEY = "ph_volunteers";
+  var STORAGE_KEY = "ph_volunteers";
   var EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  var MIN_NOTES_LENGTH = 15;
-  var MAX_NOTES_LENGTH = 250;
-  var NOTES_WARN_AT = 220;
+  var PHONE_REGEX = /^03\d{2}-\d{7}$/;
 
-  // 4 volunteer opportunities across Islamabad, Rawalpindi, and Lahore
-  var VOLUNTEER_ROLES = [
+  // 3 volunteer roles shown as clickable cards
+  var ROLES = [
     {
-      code: "CARE",
-      title: "Shelter Care Helper",
-      schedule: "3 - 4 hrs / week",
-      area: "Sectors F-7 & G-9",
-      summary: "Help shelter staff with morning feeding, fresh water bowls, gentle grooming, and playtime.",
-      ariaLabel: "Shelter Care Helper role badge"
+      name: "Dog walker",
+      description: "Walk rescued dogs on safe leashes around Islamabad shelter trails and parks.",
+      time: "3 hrs / week"
     },
     {
-      code: "FOST",
-      title: "Foster Parent",
-      schedule: "2 - 4 weeks",
-      area: "Islamabad & Rawalpindi",
-      summary: "Offer a calm indoor space for recovering kittens, puppies, or shy rescues before adoption.",
-      ariaLabel: "Foster Parent role badge"
+      name: "Foster home",
+      description: "Provide a quiet indoor space for recovering puppies, kittens, or shy pets.",
+      time: "2 - 4 weeks"
     },
     {
-      code: "RIDE",
-      title: "Pet Transport Volunteer",
-      schedule: "On-call / Weekends",
-      area: "Twin Cities & Lahore",
-      summary: "Drive secured pet carriers safely between partner shelters, local vet clinics, and meetups.",
-      ariaLabel: "Pet Transport Volunteer role badge"
-    },
-    {
-      code: "HOME",
-      title: "Home Visit Coordinator",
-      schedule: "1 - 2 visits / week",
-      area: "All Islamabad Sectors",
-      summary: "Check balcony netting, garden gates, and indoor comfort to help match families safely.",
-      ariaLabel: "Home Visit Coordinator role badge"
+      name: "Event helper",
+      description: "Welcome visitors and help set up weekend adoption drives in Sectors F-6 and F-7.",
+      time: "Weekends"
     }
   ];
 
-  var selectedRoleTitle = "";
+  var selectedRole = "";
 
   /**
-   * Reads saved volunteer applications array safely from localStorage ('ph_volunteers').
-   * Returns [] if missing or corrupted.
+   * Reads ph_volunteers safely from localStorage via storage.js.
+   * If missing or corrupted (not an array), resets ph_volunteers to [].
+   * @returns {Array}
    */
   function loadVolunteers() {
-    var stored = typeof getItem === "function" ? getItem(VOLUNTEERS_KEY, []) : [];
-    return Array.isArray(stored) ? stored : [];
-  }
+    var stored = typeof getItem === "function" ? getItem(STORAGE_KEY, null) : null;
 
-  /**
-   * Saves the volunteer applications array under 'ph_volunteers'.
-   */
-  function saveVolunteers(list) {
-    if (typeof setItem === "function") {
-      setItem(VOLUNTEERS_KEY, list);
+    if (!Array.isArray(stored)) {
+      if (typeof setItem === "function") {
+        setItem(STORAGE_KEY, []);
+      }
+      return [];
     }
+
+    // Keep only valid volunteer entry objects with an email string
+    var cleanList = stored.filter(function (entry) {
+      return entry && typeof entry === "object" && typeof entry.email === "string";
+    });
+
+    if (cleanList.length !== stored.length && typeof setItem === "function") {
+      setItem(STORAGE_KEY, cleanList);
+    }
+
+    return cleanList;
   }
 
   /**
-   * Renders the 4 role cards into #volunteer-roles-grid and highlights the chosen role.
+   * Renders the 3 role cards from ROLES into #role-cards.
+   * Clicking or pressing Enter/Space on a card selects that role in the dropdown.
    */
-  function renderRoles() {
-    var gridEl = document.getElementById("volunteer-roles-grid");
-    if (!gridEl) {
+  function renderRoleCards() {
+    var container = document.getElementById("role-cards");
+    if (!container) {
       return;
     }
 
-    gridEl.innerHTML = VOLUNTEER_ROLES.map(function (role) {
-      var isSelected = selectedRoleTitle === role.title;
+    container.innerHTML = ROLES.map(function (role, index) {
+      var isSelected = selectedRole === role.name;
 
       return (
-        '<div class="col-12 col-sm-6 col-lg-3">' +
+        '<div class="col-12 col-md-4">' +
         '<article class="paw-card vol-role-card' +
         (isSelected ? " is-selected" : "") +
+        '" tabindex="0" role="button" aria-pressed="' +
+        String(isSelected) +
+        '" data-role-name="' +
+        role.name +
         '">' +
         '<div class="paw-card-body">' +
         '<div class="vol-role-badge-block" role="img" aria-label="' +
-        role.ariaLabel +
-        '">' +
-        role.code +
+        role.name +
+        ' role badge">0' +
+        (index + 1) +
         "</div>" +
         '<span class="paw-badge paw-badge-teal align-self-start mb-2">' +
-        role.schedule +
+        role.time +
         "</span>" +
         '<h3 class="paw-card-title">' +
-        role.title +
+        role.name +
         "</h3>" +
-        '<p class="paw-card-meta">' +
-        role.area +
+        '<p class="paw-card-meta mb-3">' +
+        role.description +
         "</p>" +
-        '<p class="mb-3">' +
-        role.summary +
+        '<p class="vol-role-select-hint">' +
+        (isSelected ? "Selected in form" : "Click to select role") +
         "</p>" +
-        '<button type="button" class="' +
-        (isSelected ? "btn-paw" : "btn-paw-outline") +
-        ' vol-role-btn mt-auto" data-choose-role="' +
-        role.title +
-        '">' +
-        (isSelected ? "Selected Role" : "Choose This Role") +
-        "</button>" +
         "</div>" +
         "</article>" +
         "</div>"
       );
     }).join("");
 
-    // Bind role selection buttons
-    var buttons = gridEl.querySelectorAll("[data-choose-role]");
-    buttons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var roleTitle = btn.getAttribute("data-choose-role") || "";
-        selectRoleFromCard(roleTitle);
+    // Attach click and keyboard (Enter/Space) handlers to each role card
+    var cards = container.querySelectorAll(".vol-role-card");
+    cards.forEach(function (card) {
+      card.addEventListener("click", function () {
+        chooseRoleFromCard(card.getAttribute("data-role-name") || "");
+      });
+
+      card.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          chooseRoleFromCard(card.getAttribute("data-role-name") || "");
+        }
       });
     });
   }
 
   /**
-   * Pre-selects a role in the signup form and moves focus smoothly to the form.
+   * Updates the Role <select> when a role card is clicked and clears its error.
    */
-  function selectRoleFromCard(roleTitle) {
-    selectedRoleTitle = roleTitle;
-    renderRoles();
+  function chooseRoleFromCard(roleName) {
+    selectedRole = roleName;
+    renderRoleCards();
 
     var roleSelect = document.getElementById("vol-role");
-    var nameInput = document.getElementById("vol-name");
-    var roleErrorEl = document.getElementById("vol-role-error");
+    var roleError = document.getElementById("vol-role-error");
 
     if (roleSelect) {
-      roleSelect.value = roleTitle;
-      roleSelect.classList.remove("vol-invalid");
-      roleSelect.removeAttribute("aria-invalid");
-    }
-    if (roleErrorEl) {
-      roleErrorEl.textContent = "";
-    }
-    if (nameInput) {
-      nameInput.scrollIntoView({ behavior: "smooth", block: "center" });
-      nameInput.focus();
+      roleSelect.value = roleName;
+      clearError(roleSelect, roleError);
+      roleSelect.scrollIntoView({ behavior: "smooth", block: "center" });
+      roleSelect.focus();
     }
   }
 
   /**
-   * Renders saved volunteer applications safely using textContent (prevents HTML injection).
+   * Helper to show an inline error message and red highlight on a field.
    */
-  function renderSavedVolunteers() {
-    var listEl = document.getElementById("volunteer-saved-list");
-    var countEl = document.getElementById("vol-saved-count");
-    var clearBtn = document.getElementById("vol-clear-all-btn");
-
-    if (!listEl) {
-      return;
-    }
-
-    var volunteers = loadVolunteers();
-
-    if (countEl) {
-      countEl.textContent = String(volunteers.length);
-    }
-
-    if (clearBtn) {
-      clearBtn.classList.toggle("d-none", volunteers.length === 0);
-    }
-
-    listEl.innerHTML = "";
-
-    if (volunteers.length === 0) {
-      var emptyBox = document.createElement("div");
-      emptyBox.className = "vol-empty-state";
-      emptyBox.textContent = "No saved applications yet. Submit the form to join our volunteer roster.";
-      listEl.appendChild(emptyBox);
-      return;
-    }
-
-    volunteers.forEach(function (entry) {
-      var card = document.createElement("div");
-      card.className = "vol-saved-item";
-
-      var nameEl = document.createElement("p");
-      nameEl.className = "vol-saved-name";
-      nameEl.textContent = entry.name + " (" + entry.city + ")";
-
-      var metaEl = document.createElement("p");
-      metaEl.className = "vol-saved-meta";
-      metaEl.textContent = entry.role + " - " + entry.availability;
-
-      var footerRow = document.createElement("div");
-      footerRow.className = "d-flex justify-content-between align-items-center gap-2";
-
-      var dateEl = document.createElement("span");
-      dateEl.className = "small text-muted";
-      dateEl.textContent = "Applied: " + entry.appliedDate;
-
-      var removeBtn = document.createElement("button");
-      removeBtn.type = "button";
-      removeBtn.className = "vol-remove-btn";
-      removeBtn.textContent = "Withdraw";
-      removeBtn.setAttribute("aria-label", "Withdraw application for " + entry.name);
-      removeBtn.addEventListener("click", function () {
-        removeVolunteerById(entry.id);
-      });
-
-      footerRow.appendChild(dateEl);
-      footerRow.appendChild(removeBtn);
-
-      card.appendChild(nameEl);
-      card.appendChild(metaEl);
-      card.appendChild(footerRow);
-      listEl.appendChild(card);
-    });
-  }
-
-  /**
-   * Removes one volunteer application by ID from localStorage ('ph_volunteers').
-   */
-  function removeVolunteerById(id) {
-    var updated = loadVolunteers().filter(function (entry) {
-      return entry.id !== id;
-    });
-    saveVolunteers(updated);
-    renderSavedVolunteers();
-  }
-
-  /**
-   * Field validation helpers returning an error string or "".
-   */
-  function validateName(value) {
-    if (value.trim().length < 2) {
-      return "Please enter your full name (at least 2 characters).";
-    }
-    return "";
-  }
-
-  function validateEmail(value) {
-    if (!EMAIL_REGEX.test(value.trim())) {
-      return "Please enter a valid email address (e.g. name@example.com).";
-    }
-    return "";
-  }
-
-  function validatePhone(value) {
-    var digitsOnly = value.replace(/[\s\-()+]/g, "");
-    if (!/^\d{10,13}$/.test(digitsOnly)) {
-      return "Please enter a valid phone number (10 to 13 digits).";
-    }
-    return "";
-  }
-
-  function validateRequiredSelect(value, label) {
-    if (value.trim() === "") {
-      return "Please select " + label + ".";
-    }
-    return "";
-  }
-
-  function validateNotes(value) {
-    var trimmed = value.trim();
-    if (trimmed.length < MIN_NOTES_LENGTH) {
-      return (
-        "Please write at least " +
-        MIN_NOTES_LENGTH +
-        " characters (" +
-        trimmed.length +
-        "/" +
-        MIN_NOTES_LENGTH +
-        ")."
-      );
-    }
-    if (trimmed.length > MAX_NOTES_LENGTH) {
-      return "Notes cannot exceed " + MAX_NOTES_LENGTH + " characters.";
-    }
-    return "";
-  }
-
-  /**
-   * Shows or clears a single field's error state.
-   */
-  function setFieldError(inputEl, errorEl, message) {
-    if (message) {
+  function showError(fieldEl, errorEl, message) {
+    if (errorEl) {
       errorEl.textContent = message;
-      inputEl.classList.add("vol-invalid");
-      inputEl.setAttribute("aria-invalid", "true");
-    } else {
+    }
+    if (fieldEl) {
+      fieldEl.classList.add("vol-invalid");
+      fieldEl.setAttribute("aria-invalid", "true");
+    }
+  }
+
+  /**
+   * Helper to clear an inline error message and red highlight on a field.
+   */
+  function clearError(fieldEl, errorEl) {
+    if (errorEl) {
       errorEl.textContent = "";
-      inputEl.classList.remove("vol-invalid");
-      inputEl.removeAttribute("aria-invalid");
+    }
+    if (fieldEl) {
+      fieldEl.classList.remove("vol-invalid");
+      fieldEl.removeAttribute("aria-invalid");
     }
   }
 
   /**
-   * Updates the 0/250 character counter for the motivation textarea.
+   * Collects all checked availability days (Mon to Sun).
+   * @returns {string[]}
    */
-  function updateNotesCounter(notesInput, counterEl) {
-    if (!notesInput || !counterEl) {
-      return;
-    }
-    var count = notesInput.value.length;
-    counterEl.textContent = count + "/" + MAX_NOTES_LENGTH;
-    counterEl.classList.toggle("is-limit-near", count >= NOTES_WARN_AT);
+  function getSelectedDays() {
+    var checkedBoxes = document.querySelectorAll('input[name="days"]:checked');
+    var days = [];
+    checkedBoxes.forEach(function (box) {
+      days.push(box.value);
+    });
+    return days;
   }
 
   /**
-   * Sets up form validation, live error clearing, and submission handling.
+   * Hides both duplicate warning and confirmation banners.
    */
-  function setupVolunteerForm() {
+  function hideBanners(warningBox, successBox) {
+    if (warningBox) {
+      warningBox.classList.add("d-none");
+      warningBox.textContent = "";
+    }
+    if (successBox) {
+      successBox.classList.add("d-none");
+      successBox.textContent = "";
+    }
+  }
+
+  /**
+   * Sets up form validation, live error clearing, duplicate check, and saving.
+   */
+  function setupForm() {
     var form = document.getElementById("volunteer-form");
     var nameInput = document.getElementById("vol-name");
     var emailInput = document.getElementById("vol-email");
     var phoneInput = document.getElementById("vol-phone");
-    var citySelect = document.getElementById("vol-city");
     var roleSelect = document.getElementById("vol-role");
-    var availSelect = document.getElementById("vol-availability");
-    var notesInput = document.getElementById("vol-notes");
+    var daysFieldset = document.getElementById("vol-days-fieldset");
+    var experienceInput = document.getElementById("vol-experience");
 
     var nameError = document.getElementById("vol-name-error");
     var emailError = document.getElementById("vol-email-error");
     var phoneError = document.getElementById("vol-phone-error");
-    var cityError = document.getElementById("vol-city-error");
     var roleError = document.getElementById("vol-role-error");
-    var availError = document.getElementById("vol-availability-error");
-    var notesError = document.getElementById("vol-notes-error");
-    var counterEl = document.getElementById("vol-notes-counter");
-    var successBox = document.getElementById("volunteer-success");
-    var clearAllBtn = document.getElementById("vol-clear-all-btn");
+    var daysError = document.getElementById("vol-days-error");
+
+    var warningBox = document.getElementById("vol-duplicate-warning");
+    var successBox = document.getElementById("vol-success-message");
 
     if (!form) {
       return;
     }
 
-    // Clear individual errors as soon as the user fixes a field
+    // Clear errors as soon as each field becomes valid
     nameInput.addEventListener("input", function () {
-      if (validateName(nameInput.value) === "") {
-        setFieldError(nameInput, nameError, "");
+      if (nameInput.value.trim() !== "") {
+        clearError(nameInput, nameError);
       }
     });
 
     emailInput.addEventListener("input", function () {
-      if (validateEmail(emailInput.value) === "") {
-        setFieldError(emailInput, emailError, "");
+      if (EMAIL_REGEX.test(emailInput.value.trim())) {
+        clearError(emailInput, emailError);
       }
     });
 
     phoneInput.addEventListener("input", function () {
-      if (validatePhone(phoneInput.value) === "") {
-        setFieldError(phoneInput, phoneError, "");
+      if (PHONE_REGEX.test(phoneInput.value.trim())) {
+        clearError(phoneInput, phoneError);
       }
-    });
-
-    citySelect.addEventListener("change", function () {
-      setFieldError(citySelect, cityError, validateRequiredSelect(citySelect.value, "a city"));
     });
 
     roleSelect.addEventListener("change", function () {
-      selectedRoleTitle = roleSelect.value;
-      renderRoles();
-      setFieldError(roleSelect, roleError, validateRequiredSelect(roleSelect.value, "a role"));
-    });
-
-    availSelect.addEventListener("change", function () {
-      setFieldError(
-        availSelect,
-        availError,
-        validateRequiredSelect(availSelect.value, "your availability")
-      );
-    });
-
-    notesInput.addEventListener("input", function () {
-      updateNotesCounter(notesInput, counterEl);
-      if (validateNotes(notesInput.value) === "") {
-        setFieldError(notesInput, notesError, "");
+      selectedRole = roleSelect.value;
+      renderRoleCards();
+      if (roleSelect.value !== "") {
+        clearError(roleSelect, roleError);
       }
     });
 
-    // Clear all saved applications button
-    if (clearAllBtn) {
-      clearAllBtn.addEventListener("click", function () {
-        if (typeof removeItem === "function") {
-          removeItem(VOLUNTEERS_KEY);
+    var dayCheckboxes = form.querySelectorAll('input[name="days"]');
+    dayCheckboxes.forEach(function (box) {
+      box.addEventListener("change", function () {
+        if (getSelectedDays().length > 0) {
+          clearError(daysFieldset, daysError);
         }
-        renderSavedVolunteers();
       });
-    }
+    });
 
-    // Handle form submission
+    // Handle Sign Up submit
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      hideBanners(warningBox, successBox);
 
-      if (successBox) {
-        successBox.classList.add("d-none");
-        successBox.textContent = "";
+      var nameVal = nameInput.value.trim();
+      var emailVal = emailInput.value.trim();
+      var phoneVal = phoneInput.value.trim();
+      var roleVal = roleSelect.value.trim();
+      var daysVal = getSelectedDays();
+      var experienceVal = experienceInput.value.trim();
+
+      var firstInvalidField = null;
+
+      // 1. Validate Name
+      if (nameVal === "") {
+        showError(nameInput, nameError, "Please enter your name.");
+        firstInvalidField = firstInvalidField || nameInput;
+      } else {
+        clearError(nameInput, nameError);
       }
 
-      var errName = validateName(nameInput.value);
-      var errEmail = validateEmail(emailInput.value);
-      var errPhone = validatePhone(phoneInput.value);
-      var errCity = validateRequiredSelect(citySelect.value, "a city");
-      var errRole = validateRequiredSelect(roleSelect.value, "a role");
-      var errAvail = validateRequiredSelect(availSelect.value, "your availability");
-      var errNotes = validateNotes(notesInput.value);
+      // 2. Validate Email
+      if (!EMAIL_REGEX.test(emailVal)) {
+        showError(emailInput, emailError, "Please enter a valid email address.");
+        firstInvalidField = firstInvalidField || emailInput;
+      } else {
+        clearError(emailInput, emailError);
+      }
 
-      setFieldError(nameInput, nameError, errName);
-      setFieldError(emailInput, emailError, errEmail);
-      setFieldError(phoneInput, phoneError, errPhone);
-      setFieldError(citySelect, cityError, errCity);
-      setFieldError(roleSelect, roleError, errRole);
-      setFieldError(availSelect, availError, errAvail);
-      setFieldError(notesInput, notesError, errNotes);
+      // 3. Validate Phone (03XX-XXXXXXX)
+      if (!PHONE_REGEX.test(phoneVal)) {
+        showError(phoneInput, phoneError, "Please enter phone in format 03XX-XXXXXXX.");
+        firstInvalidField = firstInvalidField || phoneInput;
+      } else {
+        clearError(phoneInput, phoneError);
+      }
 
-      var firstInvalid = form.querySelector(".vol-invalid");
-      if (firstInvalid) {
-        firstInvalid.focus();
+      // 4. Validate Role
+      if (roleVal === "") {
+        showError(roleSelect, roleError, "Please select a volunteer role.");
+        firstInvalidField = firstInvalidField || roleSelect;
+      } else {
+        clearError(roleSelect, roleError);
+      }
+
+      // 5. Validate at least one day selected
+      if (daysVal.length === 0) {
+        showError(daysFieldset, daysError, "Select at least one day");
+        firstInvalidField = firstInvalidField || dayCheckboxes[0];
+      } else {
+        clearError(daysFieldset, daysError);
+      }
+
+      if (firstInvalidField) {
+        firstInvalidField.focus();
         return;
       }
 
-      // Build application object and save to localStorage ('ph_volunteers')
+      // 6. Check for duplicate email in ph_volunteers
+      var volunteers = loadVolunteers();
+      var isDuplicate = volunteers.some(function (entry) {
+        return entry.email.toLowerCase() === emailVal.toLowerCase();
+      });
+
+      if (isDuplicate) {
+        if (warningBox) {
+          warningBox.textContent =
+            "A volunteer application with " + emailVal + " already exists. Not saved.";
+          warningBox.classList.remove("d-none");
+        }
+        emailInput.focus();
+        return;
+      }
+
+      // 7. Save {name, email, phone, role, days, experience, date} into ph_volunteers
       var newVolunteer = {
-        id: "vol-" + Date.now(),
-        name: nameInput.value.trim(),
-        city: citySelect.value,
-        role: roleSelect.value,
-        availability: availSelect.value,
-        appliedDate: new Date().toLocaleDateString("en-PK", {
-          year: "numeric",
-          month: "short",
-          day: "numeric"
-        })
+        name: nameVal,
+        email: emailVal,
+        phone: phoneVal,
+        role: roleVal,
+        days: daysVal,
+        experience: experienceVal,
+        date: new Date().toISOString().slice(0, 10)
       };
 
-      var list = loadVolunteers();
-      list.unshift(newVolunteer);
-      saveVolunteers(list);
+      volunteers.push(newVolunteer);
+      if (typeof setItem === "function") {
+        setItem(STORAGE_KEY, volunteers);
+      }
 
+      // 8. Show confirmation message and reset the form
       if (successBox) {
         successBox.textContent =
           "Thank you, " +
           newVolunteer.name +
-          "! Your application for " +
+          "! You are signed up as a " +
           newVolunteer.role +
           " (" +
-          newVolunteer.city +
-          ") has been saved.";
+          newVolunteer.days.join(", ") +
+          ").";
         successBox.classList.remove("d-none");
       }
 
       form.reset();
-      selectedRoleTitle = "";
-      renderRoles();
-      updateNotesCounter(notesInput, counterEl);
-      renderSavedVolunteers();
+      selectedRole = "";
+      renderRoleCards();
     });
   }
 
-  /**
-   * Initializes roles, saved applications list, and signup form on page load.
-   */
+  // Run on page load (and ensure corrupted/missing ph_volunteers resets cleanly)
   function initVolunteerPage() {
-    renderRoles();
-    renderSavedVolunteers();
-    setupVolunteerForm();
+    loadVolunteers();
+    renderRoleCards();
+    setupForm();
   }
 
   if (document.readyState === "loading") {
