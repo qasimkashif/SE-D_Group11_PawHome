@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adoption Events | Paw Home</title>
+
+  <!-- Bootstrap 5 CSS (CDN) for shared header/footer, grid, and RSVP modal -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+  <!-- Paw Home Global Theme (relative path from pages/) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Adoption Events Page Styles -->
+  <link rel="stylesheet" href="../css/adoption-events.css">
+</head>
+<body>
+  <!-- Accessible skip link for keyboard users -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Shared header & mobile hamburger menu injected by ../js/layout.js -->
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+    <!-- Hero Banner with Live Countdown to Next Event -->
+    <section class="paw-hero events-hero">
+      <div class="container">
+        <div class="events-hero-grid">
+          <div class="events-hero-copy">
+            <span class="paw-hero-eyebrow">Community Meetups &amp; Drives</span>
+            <h1 class="paw-hero-title">Adoption events near you</h1>
+            <p class="paw-hero-subtitle">
+              Meet rescued dogs, cats, rabbits, and birds in person, talk with shelter
+              volunteers, and reserve your spot before seats fill up.
+            </p>
+            <div class="paw-hero-actions">
+              <a href="../index.html" class="btn-paw-outline">Back to Home</a>
+              <a href="#events-list-heading" class="btn-paw">See Upcoming Events</a>
+            </div>
+          </div>
+
+          <!-- Live Countdown Card -->
+          <aside class="events-countdown-card" aria-label="Countdown to next adoption event">
+            <span class="paw-badge paw-badge-orange mb-2">Live Countdown</span>
+            <h2 id="next-event-title" class="events-countdown-title">
+              Next event: Adoption Day
+            </h2>
+            <p id="next-event-meta" class="events-countdown-meta">
+              Sat, Dec 5, 2026 &middot; F-9 Park, Islamabad
+            </p>
+
+            <div class="events-countdown-grid" role="timer" aria-live="off">
+              <div class="events-time-box">
+                <span id="cd-days" class="events-time-value">00</span>
+                <span class="events-time-label">Days</span>
+              </div>
+              <div class="events-time-box">
+                <span id="cd-hours" class="events-time-value">00</span>
+                <span class="events-time-label">Hours</span>
+              </div>
+              <div class="events-time-box">
+                <span id="cd-minutes" class="events-time-value">00</span>
+                <span class="events-time-label">Minutes</span>
+              </div>
+              <div class="events-time-box">
+                <span id="cd-seconds" class="events-time-value">00</span>
+                <span class="events-time-label">Seconds</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Adoption Events Section -->
+    <section class="paw-section" aria-labelledby="events-list-heading">
+      <div class="container">
+        <div class="events-section-header">
+          <div>
+            <h2 id="events-list-heading" class="paw-section-title">Upcoming adoption events</h2>
+            <p class="paw-section-subtitle mb-0">
+              Choose an event below and click RSVP to book 1 to 4 seats. Your bookings are saved in your browser.
+            </p>
+          </div>
+          <span id="events-rsvp-summary" class="paw-badge paw-badge-teal">0 events RSVP'd</span>
+        </div>
+
+        <!-- Teal Confirmation Banner (shown after a successful RSVP) -->
+        <div
+          id="events-status-banner"
+          class="events-status-banner success-text"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+
+        <!-- Event Cards Grid (populated by js/adoption-events.js) -->
+        <div id="events-grid" class="events-grid" aria-live="polite"></div>
+
+        <!-- Bottom Navigation Strip back to Home and Pets -->
+        <div class="events-bottom-cta">
+          <div>
+            <h3 class="events-bottom-title">Looking to adopt sooner?</h3>
+            <p class="events-bottom-text mb-0">
+              Browse available pets online or return to the Paw Home homepage anytime.
+            </p>
+          </div>
+          <div class="paw-hero-actions">
+            <a href="../index.html" class="btn-paw-outline">Back to Home</a>
+            <a href="../pages/pets.html" class="btn-paw">Browse Pets</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bootstrap 5 RSVP Modal -->
+  <div
+    class="modal fade"
+    id="rsvpModal"
+    tabindex="-1"
+    aria-labelledby="rsvpModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content events-modal-content">
+        <div class="modal-header events-modal-header">
+          <div>
+            <span class="paw-badge paw-badge-orange mb-1">Event Registration</span>
+            <h2 class="modal-title events-modal-title" id="rsvpModalLabel">RSVP for Event</h2>
+            <p id="rsvp-modal-event-info" class="events-modal-subtitle mb-0"></p>
+          </div>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close RSVP modal"
+          ></button>
+        </div>
+
+        <form id="rsvp-form" novalidate>
+          <div class="modal-body events-modal-body">
+            <!-- Name Field -->
+            <div class="paw-form-group">
+              <label for="rsvp-name" class="paw-label">Name</label>
+              <input
+                type="text"
+                id="rsvp-name"
+                class="paw-input"
+                placeholder="e.g. Ayesha Khan"
+                autocomplete="name"
+                aria-describedby="rsvp-name-error"
+              >
+              <p id="rsvp-name-error" class="error-text events-field-error" role="alert" hidden></p>
+            </div>
+
+            <!-- Email Field -->
+            <div class="paw-form-group">
+              <label for="rsvp-email" class="paw-label">Email</label>
+              <input
+                type="email"
+                id="rsvp-email"
+                class="paw-input"
+                placeholder="e.g. ayesha@example.com"
+                autocomplete="email"
+                aria-describedby="rsvp-email-error"
+              >
+              <p id="rsvp-email-error" class="error-text events-field-error" role="alert" hidden></p>
+            </div>
+
+            <!-- Guests Field (1 to 4) -->
+            <div class="paw-form-group mb-2">
+              <label for="rsvp-guests" class="paw-label">Guests (1 to 4)</label>
+              <input
+                type="number"
+                id="rsvp-guests"
+                class="paw-input"
+                min="1"
+                max="4"
+                step="1"
+                value="1"
+                aria-describedby="rsvp-guests-hint rsvp-guests-error"
+              >
+              <p id="rsvp-guests-hint" class="events-field-hint">
+                Maximum 4 guests per booking. <span id="rsvp-seats-hint"></span>
+              </p>
+              <p id="rsvp-guests-error" class="error-text events-field-error" role="alert" hidden></p>
+            </div>
+
+            <!-- Modal Feedback Box (teal success or red error summary) -->
+            <div id="rsvp-modal-feedback" class="events-modal-feedback" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="modal-footer events-modal-footer">
+            <button
+              type="button"
+              class="btn-paw-outline"
+              data-bs-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button type="submit" id="rsvp-confirm-btn" class="btn-paw">
+              Confirm
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared footer injected by ../js/layout.js -->
+  <div id="site-footer"></div>
+
+  <!-- Bootstrap 5 JS Bundle (CDN) for navbar collapse, dropdown, and modal -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Paw Home Shared Scripts (relative paths from pages/) -->
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/layout.js"></script>
+  <!-- Adoption Events Page Script -->
+  <script src="../js/adoption-events.js"></script>
+</body>
+</html>
