@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adoption Application | Paw Home</title>
+
+  <!-- Bootstrap 5 CSS (CDN) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+  <!-- Paw Home Global Theme & Adoption Application Styles (relative paths from pages/) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/adopt.css">
+</head>
+<body>
+  <!-- Accessible skip link for keyboard users -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Shared header injected by ../js/layout.js -->
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+    <!-- Hero Intro Section (single h1 on the page) -->
+    <section class="paw-hero" aria-labelledby="adopt-heading">
+      <div class="container">
+        <span class="paw-hero-eyebrow">Adoption Application</span>
+        <h1 id="adopt-heading" class="paw-hero-title">Adopt a Pet</h1>
+        <p class="paw-hero-subtitle mb-0">
+          Three short steps: your details, your home, then a quick review. It takes about
+          three minutes and your progress is saved as you type.
+        </p>
+      </div>
+    </section>
+
+    <section class="paw-section" aria-label="Adoption application form">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <!-- Left Column: Stepper + Form (or success panel) -->
+          <div class="col-12 col-lg-8">
+            <div class="paw-card" id="adopt-card">
+              <div class="paw-card-body">
+                <!-- Progress bar + step labels -->
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                  <p id="adopt-step-text" class="adopt-step-text mb-0" aria-live="polite">Step 1 of 3</p>
+                  <span id="adopt-draft-status" class="adopt-draft-status" aria-live="polite"></span>
+                </div>
+                <div
+                  class="progress adopt-progress"
+                  role="progressbar"
+                  aria-label="Application progress"
+                  aria-valuemin="0"
+                  aria-valuemax="3"
+                  aria-valuenow="1"
+                  id="adopt-progress"
+                >
+                  <div class="progress-bar adopt-progress-bar" id="adopt-progress-bar"></div>
+                </div>
+                <ol class="adopt-steps" id="adopt-steps">
+                  <li class="adopt-step is-current" data-step="1">1 Details</li>
+                  <li class="adopt-step" data-step="2">2 Home</li>
+                  <li class="adopt-step" data-step="3">3 Review</li>
+                </ol>
+
+                <form id="adopt-form" novalidate>
+                  <!-- STEP 1: Details -->
+                  <fieldset class="adopt-panel" id="adopt-panel-1">
+                    <legend class="adopt-legend" id="adopt-title-1" tabindex="-1">Your details</legend>
+
+                    <div class="paw-form-group" id="adopt-pet-group" hidden>
+                      <label for="adopt-pet" class="paw-label">Pet you want to adopt</label>
+                      <select id="adopt-pet" name="pet" class="paw-select" aria-describedby="adopt-pet-error">
+                        <option value="">-- Choose a pet --</option>
+                      </select>
+                      <p id="adopt-pet-error" class="error-text adopt-error" aria-live="polite"></p>
+                    </div>
+
+                    <div class="paw-form-group">
+                      <label for="adopt-name" class="paw-label">Full name</label>
+                      <input
+                        type="text"
+                        id="adopt-name"
+                        name="name"
+                        class="paw-input"
+                        placeholder="e.g. Ali Raza"
+                        autocomplete="name"
+                        required
+                        aria-describedby="adopt-name-error"
+                      >
+                      <p id="adopt-name-error" class="error-text adopt-error" aria-live="polite"></p>
+                    </div>
+
+                    <div class="paw-form-group">
+                      <label for="adopt-email" class="paw-label">Email</label>
+                      <input
+                        type="email"
+                        id="adopt-email"
+                        name="email"
+                        class="paw-input"
+                        placeholder="e.g. ali.raza@example.com"
+                        autocomplete="email"
+                        required
+                        aria-describedby="adopt-email-error"
+                      >
+                      <p id="adopt-email-error" class="error-text adopt-error" aria-live="polite"></p>
+                    </div>
+
+                    <div class="paw-form-group">
+                      <label for="adopt-phone" class="paw-label">Phone</label>
+                      <input
+                        type="tel"
+                        id="adopt-phone"
+                        name="phone"
+                        class="paw-input"
+                        placeholder="03XX-XXXXXXX"
+                        autocomplete="tel"
+                        inputmode="tel"
+                        required
+                        aria-describedby="adopt-phone-error"
+                      >
+                      <p id="adopt-phone-error" class="error-text adopt-error" aria-live="polite"></p>
+                    </div>
+
+                    <div class="paw-form-group">
+                      <label for="adopt-city" class="paw-label">Your city</label>
+                      <select id="adopt-city" name="city" class="paw-select" required aria-describedby="adopt-city-error">
+                        <option value="">-- Choose your city --</option>
+                        <option value="Islamabad">Islamabad</option>
+                        <option value="Rawalpindi">Rawalpindi</option>
+                        <option value="Lahore">Lahore</option>
+                      </select>
+                      <p id="adopt-city-error" class="error-text adopt-error" aria-live="polite"></p>
+                    </div>
+                  </fieldset>
+
+                  <!-- STEP 2: Home -->
+                  <fieldset class="adopt-panel" id="adopt-panel-2" hidden>
+                    <legend class="adopt-legend" id="adopt-title-2" tabindex="-1">Your home</legend>
+
+                    <div class="paw-form-group">
+                      <label for="adopt-home" class="paw-label">Home type</label>
+                      <select id="adopt-home" name="homeType" class="paw-select" required aria-describedby="adopt-home-error">
+                        <option value="">-- Choose home type --</option>
+                        <option value="House with garden">House with garden</option>
+                        <option value="Apartment with balcony">Apartment with balcony</option>
+                        <option value="Small flat, no outdoor space">Small flat, no outdoor space</option>
+                      </select>
+                      <p id="adopt-home-error" class="error-text adopt-error" aria-live="polite"></p>
+                    </div>
+
+                    <div class="paw-form-group" role="radiogroup" aria-labelledby="adopt-yard-label" aria-describedby="adopt-yard-error">
+                      <p id="adopt-yard-label" class="paw-label mb-1">Secure yard or garden?</p>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="yard" id="adopt-yard-yes" value="Yes">
+                        <label class="form-check-label" for="adopt-yard-yes">Yes</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="yard" id="adopt-yard-no" value="No">
+                        <label class="form-check-label" for="adopt-yard-no">No</label>
+                      </div>
+                      <p id="adopt-yard-error" class="error-text adopt-error" aria-live="polite"></p>
+                    </div>
+
+                    <div class="paw-form-group">
+                      <label for="adopt-others" class="paw-label">Other pets at home</label>
+                      <select id="adopt-others" name="otherPets" class="paw-select" required aria-describedby="adopt-others-error">
+                        <option value="">-- Choose one --</option>
+                        <option value="None">None</option>
+                        <option value="One dog">One dog</option>
+                        <option value="One cat">One cat</option>
+                        <option value="More than one pet">More than one pet</option>
+                      </select>
+                      <p id="adopt-others-error" class="error-text adopt-error" aria-live="polite"></p>
+                    </div>
+
+                    <div class="paw-form-group">
+                      <label for="adopt-exp" class="paw-label">Experience with pets</label>
+                      <select id="adopt-exp" name="experience" class="paw-select" required aria-describedby="adopt-exp-error">
+                        <option value="">-- Choose one --</option>
+                        <option value="First-time owner">First-time owner</option>
+                        <option value="Some experience">Some experience</option>
+                        <option value="Very experienced">Very experienced</option>
+                      </select>
+                      <p id="adopt-exp-error" class="error-text adopt-error" aria-live="polite"></p>
+                    </div>
+                  </fieldset>
+
+                  <!-- STEP 3: Review -->
+                  <fieldset class="adopt-panel" id="adopt-panel-3" hidden>
+                    <legend class="adopt-legend" id="adopt-title-3" tabindex="-1">Review your application</legend>
+                    <dl class="adopt-review" id="adopt-review"></dl>
+
+                    <div class="form-check mt-3">
+                      <input class="form-check-input" type="checkbox" id="adopt-agree" aria-describedby="adopt-agree-error">
+                      <label class="form-check-label" for="adopt-agree">
+                        I agree to a short home visit by the shelter before the adoption is confirmed.
+                      </label>
+                    </div>
+                    <p id="adopt-agree-error" class="error-text adopt-error" aria-live="polite"></p>
+                  </fieldset>
+
+                  <!-- Back / Next buttons -->
+                  <div class="adopt-actions">
+                    <button type="button" id="adopt-back" class="btn-paw-outline">Back</button>
+                    <button type="button" id="adopt-next" class="btn-paw">Next</button>
+                  </div>
+                </form>
+
+                <!-- Success panel (shown after Submit application) -->
+                <div id="adopt-success" class="adopt-success" hidden tabindex="-1" role="status">
+                  <h2 class="adopt-success-title">Application sent!</h2>
+                  <p class="mb-1">Reference: <strong id="adopt-ref"></strong></p>
+                  <p id="adopt-success-text" class="mb-3"></p>
+                  <div class="d-flex flex-wrap gap-2">
+                    <a href="applications.html" class="btn-paw">View my applications</a>
+                    <a href="pets.html" class="btn-paw-outline">Browse more pets</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Selected pet summary -->
+          <div class="col-12 col-lg-4">
+            <aside class="paw-card adopt-pet-card" aria-labelledby="adopt-pet-heading">
+              <div id="adopt-pet-image-slot"></div>
+              <div class="paw-card-body">
+                <span class="paw-badge paw-badge-teal align-self-start mb-2">Selected pet</span>
+                <h2 id="adopt-pet-heading" class="paw-section-title fs-4 mb-1">No pet selected yet</h2>
+                <p id="adopt-pet-meta" class="paw-card-meta mb-2">Choose a pet in step 1.</p>
+                <p id="adopt-pet-fee" class="fw-bold mb-3"></p>
+                <a href="pets.html" class="btn-paw-outline adopt-side-btn">Browse pets</a>
+                <p class="adopt-side-note mt-3 mb-0">
+                  Not sure which pet fits? <a href="quiz.html">Take the Find My Pet quiz</a>.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer injected by ../js/layout.js -->
+  <div id="site-footer"></div>
+
+  <!-- Bootstrap 5 JS Bundle (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Paw Home Shared Scripts + Adoption Application Script -->
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/adopt.js"></script>
+</body>
+</html>

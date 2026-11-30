@@ -1,0 +1,195 @@
+/* ==========================================================================
+   Paw Home - Adoption Application Styles (css/adopt.css)
+   Uses theme variables from css/style.css (--orange, --navy, --cream, --teal, --red)
+   ========================================================================== */
+
+/* Step counter text + draft status */
+.adopt-step-text {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.adopt-draft-status {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+/* Progress bar */
+.adopt-progress {
+  height: 0.7rem;
+  background-color: var(--gray);
+  border-radius: 999px;
+}
+
+.adopt-progress-bar {
+  background-color: var(--orange);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* Step labels: 1 Details, 2 Home, 3 Review */
+.adopt-steps {
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0.85rem 0 1.5rem;
+}
+
+.adopt-step {
+  flex: 1;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.4rem 0.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--cream);
+  color: rgba(43, 45, 66, 0.75);
+}
+
+.adopt-step.is-current {
+  background-color: var(--orange);
+  color: var(--white);
+}
+
+.adopt-step.is-done {
+  background-color: var(--teal);
+  color: var(--white);
+}
+
+/* Fieldset panels */
+.adopt-panel {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.adopt-legend {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 1rem;
+}
+
+.adopt-legend:focus {
+  outline: none;
+}
+
+/* Inline error text + red outline on invalid fields */
+.adopt-error {
+  min-height: 1.25rem;
+  margin: 0.35rem 0 0;
+}
+
+.adopt-invalid {
+  border-color: var(--red);
+  box-shadow: 0 0 0 0.2rem rgba(214, 40, 40, 0.18);
+}
+
+.adopt-invalid:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 0.22rem rgba(214, 40, 40, 0.25);
+}
+
+.adopt-invalid:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+.form-check-input:checked {
+  background-color: var(--orange);
+  border-color: var(--orange);
+}
+
+.form-check-input:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* Review list */
+.adopt-review {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.adopt-review dt {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: rgba(43, 45, 66, 0.7);
+  margin-top: 0.75rem;
+}
+
+.adopt-review dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--navy);
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(43, 45, 66, 0.1);
+  overflow-wrap: anywhere;
+}
+
+/* Back / Next row */
+.adopt-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Success panel (teal) */
+.adopt-success {
+  border: 2px solid var(--teal);
+  border-radius: 0.85rem;
+  padding: 1.5rem;
+  background-color: var(--white);
+}
+
+.adopt-success:focus {
+  outline: none;
+}
+
+.adopt-success-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--teal);
+}
+
+/* Selected pet side card */
+.adopt-pet-card {
+  border-top: 4px solid var(--orange);
+  overflow: hidden;
+}
+
+.adopt-side-btn {
+  padding: 0.45rem 1rem;
+  font-size: 0.92rem;
+}
+
+.adopt-side-note a {
+  color: var(--orange-dark);
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .adopt-review {
+    grid-template-columns: 11rem 1fr;
+  }
+
+  .adopt-review dt,
+  .adopt-review dd {
+    padding: 0.55rem 0;
+    margin: 0;
+    border-bottom: 1px solid rgba(43, 45, 66, 0.1);
+  }
+}
+
+@media (min-width: 992px) {
+  .adopt-pet-card {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
