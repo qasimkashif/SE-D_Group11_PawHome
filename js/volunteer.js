@@ -366,11 +366,79 @@
     });
   }
 
+  /**
+   * Live Impact Calculator:
+   * Validates hours (1-40) and weeks (1-52), checks empty/isNaN/range,
+   * updates Total hours and Estimated pets helped (floor(totalHours / 4)),
+   * and never saves calculator state.
+   */
+  function setupImpactCalculator() {
+    var hoursInput = document.getElementById("calc-hours");
+    var weeksInput = document.getElementById("calc-weeks");
+    var messageEl = document.getElementById("calc-message");
+    var resultsEl = document.getElementById("calc-results");
+    var totalHoursEl = document.getElementById("calc-total-hours");
+    var petsHelpedEl = document.getElementById("calc-pets-helped");
+
+    if (!hoursInput || !weeksInput || !messageEl || !resultsEl || !totalHoursEl || !petsHelpedEl) {
+      return;
+    }
+
+    function hideResults(text, isError) {
+      resultsEl.classList.add("d-none");
+      totalHoursEl.textContent = "";
+      petsHelpedEl.textContent = "";
+      messageEl.textContent = text;
+      messageEl.classList.toggle("is-error", Boolean(isError));
+    }
+
+    function updateCalculation() {
+      var hoursRaw = hoursInput.value.trim();
+      var weeksRaw = weeksInput.value.trim();
+
+      clearError(hoursInput, null);
+      clearError(weeksInput, null);
+
+      if (hoursRaw === "" || weeksRaw === "") {
+        hideResults("Enter hours per week (1-40) and weeks (1-52) to see your impact.", false);
+        return;
+      }
+
+      var hours = Number(hoursRaw);
+      var weeks = Number(weeksRaw);
+
+      if (isNaN(hours) || hours < 1 || hours > 40) {
+        showError(hoursInput, null, "");
+        hideResults("Please enter hours per week between 1 and 40.", true);
+        return;
+      }
+
+      if (isNaN(weeks) || weeks < 1 || weeks > 52) {
+        showError(weeksInput, null, "");
+        hideResults("Please enter weeks between 1 and 52.", true);
+        return;
+      }
+
+      var totalHours = hours * weeks;
+      var petsHelped = Math.floor(totalHours / 4);
+
+      totalHoursEl.textContent = String(totalHours);
+      petsHelpedEl.textContent = String(petsHelped);
+      messageEl.textContent = "Your estimated shelter contribution:";
+      messageEl.classList.remove("is-error");
+      resultsEl.classList.remove("d-none");
+    }
+
+    hoursInput.addEventListener("input", updateCalculation);
+    weeksInput.addEventListener("input", updateCalculation);
+  }
+
   // Run on page load (and ensure corrupted/missing ph_volunteers resets cleanly)
   function initVolunteerPage() {
     loadVolunteers();
     renderRoleCards();
     setupForm();
+    setupImpactCalculator();
   }
 
   if (document.readyState === "loading") {

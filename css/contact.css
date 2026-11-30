@@ -42,8 +42,8 @@
 /* Small "Draft saved" status indicator */
 .contact-draft-status {
   font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--teal);
+  font-weight: 700;
+  color: var(--navy);
 }
 
 /* Disabled Send Message button state */
@@ -149,8 +149,8 @@
   border: 1px solid rgba(43, 45, 66, 0.12);
 }
 
-/* Mobile responsiveness (tested down to 360px width) */
-@media (max-width: 575.98px) {
+/* Mobile responsiveness (tested at 576px and 360px) */
+@media (max-width: 576px) {
   .contact-submit-btn {
     width: 100%;
   }

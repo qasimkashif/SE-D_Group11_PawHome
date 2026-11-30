@@ -110,6 +110,11 @@
   color: var(--white);
 }
 
+.vol-day-option:has(.vol-day-check:focus-visible) {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
 .vol-day-check {
   width: 1rem;
   height: 1rem;
@@ -136,8 +141,47 @@
   color: var(--red);
 }
 
-/* Mobile responsiveness down to 360px */
-@media (max-width: 575.98px) {
+/* Impact Calculator */
+.vol-calc-card {
+  border-top: 4px solid var(--teal);
+}
+
+.vol-calc-message {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: rgba(43, 45, 66, 0.82);
+}
+
+.vol-calc-message.is-error {
+  color: var(--red);
+}
+
+.vol-calc-stat {
+  background-color: var(--cream);
+  border: 1px solid rgba(43, 45, 66, 0.12);
+  border-radius: 0.85rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.vol-calc-stat-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.25rem;
+}
+
+.vol-calc-stat-value {
+  display: block;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--orange-dark);
+  line-height: 1.15;
+}
+
+/* Mobile responsiveness at 576px and 360px */
+@media (max-width: 576px) {
   .vol-submit-btn {
     width: 100%;
   }

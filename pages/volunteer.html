@@ -230,8 +230,88 @@
       </div>
     </section>
 
-    <!-- 4. Empty "Impact calculator" section reserved for later -->
-    <section id="impact-calculator" class="paw-section pt-0" aria-label="Impact calculator"></section>
+    <!-- 4. Impact Calculator (live calculation only; nothing saved to storage) -->
+    <section
+      id="impact-calculator"
+      class="paw-section pt-0"
+      aria-labelledby="impact-calc-heading"
+    >
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-8">
+            <div class="paw-card vol-calc-card">
+              <div class="paw-card-body">
+                <span class="paw-badge paw-badge-teal align-self-start mb-2">Estimate Your Impact</span>
+                <h2 id="impact-calc-heading" class="paw-section-title fs-4 mb-1">
+                  Impact Calculator
+                </h2>
+                <p class="paw-card-meta mb-4">
+                  Enter how many hours per week you can give and for how many weeks to estimate
+                  your total volunteer hours and pets helped (about 4 hours per pet).
+                </p>
+
+                <div class="row g-3">
+                  <div class="col-12 col-sm-6">
+                    <div class="paw-form-group mb-0">
+                      <label for="calc-hours" class="paw-label">Hours per week</label>
+                      <input
+                        type="number"
+                        id="calc-hours"
+                        class="paw-input"
+                        min="1"
+                        max="40"
+                        step="1"
+                        placeholder="e.g. 4"
+                        aria-describedby="calc-hours-hint calc-message"
+                      >
+                      <p id="calc-hours-hint" class="vol-hint mb-0">1 to 40 hours per week</p>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-sm-6">
+                    <div class="paw-form-group mb-0">
+                      <label for="calc-weeks" class="paw-label">Weeks</label>
+                      <input
+                        type="number"
+                        id="calc-weeks"
+                        class="paw-input"
+                        min="1"
+                        max="52"
+                        step="1"
+                        placeholder="e.g. 8"
+                        aria-describedby="calc-weeks-hint calc-message"
+                      >
+                      <p id="calc-weeks-hint" class="vol-hint mb-0">1 to 52 weeks</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Validation / prompt message when inputs are empty or invalid -->
+                <p id="calc-message" class="vol-calc-message mt-3 mb-0" aria-live="polite">
+                  Enter hours per week (1-40) and weeks (1-52) to see your impact.
+                </p>
+
+                <!-- Result boxes (hidden whenever inputs are empty, NaN, or out of range) -->
+                <div id="calc-results" class="row g-3 mt-2 d-none" aria-live="polite">
+                  <div class="col-12 col-sm-6">
+                    <div class="vol-calc-stat">
+                      <span class="vol-calc-stat-label">Total hours</span>
+                      <strong id="calc-total-hours" class="vol-calc-stat-value">0</strong>
+                    </div>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <div class="vol-calc-stat">
+                      <span class="vol-calc-stat-label">Estimated pets helped</span>
+                      <strong id="calc-pets-helped" class="vol-calc-stat-value">0</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Shared footer injected by ../js/layout.js -->

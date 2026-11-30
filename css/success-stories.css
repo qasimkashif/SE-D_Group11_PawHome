@@ -114,6 +114,11 @@
   color: var(--white);
 }
 
+.stories-filter-btn.is-active:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
 /* CSS Placeholder when a story has no image file */
 .story-img-placeholder {
   width: 100%;
@@ -130,7 +135,7 @@
 
 .story-placeholder-tag {
   display: inline-block;
-  background-color: var(--orange);
+  background-color: var(--navy);
   color: var(--white);
   font-size: 0.8rem;
   font-weight: 700;
@@ -192,15 +197,20 @@
   color: var(--white);
 }
 
+.story-like-btn.is-liked:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
 .story-heart-icon {
   font-size: 1.05rem;
   line-height: 1;
 }
 
-/* Mobile responsiveness (tested down to 360px) */
+/* Mobile responsiveness (tested at 576px and 360px) */
 @media (max-width: 767.98px) {
   .stories-slide-content {
-    padding: 1.25rem 1.25rem 2.5rem;
+    padding: 1.25rem 2.85rem 2.5rem;
   }
 
   .stories-carousel-control {
@@ -210,7 +220,7 @@
   }
 }
 
-@media (max-width: 575.98px) {
+@media (max-width: 576px) {
   .stories-filter-btn {
     padding: 0.38rem 0.82rem;
     font-size: 0.86rem;
