@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Success Stories | Paw Home</title>
+
+  <!-- Bootstrap 5 CSS (CDN) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+  <!-- Paw Home Global Theme & Success Stories Styles (relative paths from pages/) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/success-stories.css">
+</head>
+<body>
+  <!-- Accessible skip link for keyboard users -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Shared header & navbar injected by ../js/layout.js -->
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+    <!-- Page Hero Intro (single h1 on the page) -->
+    <section class="paw-hero" aria-labelledby="stories-heading">
+      <div class="container">
+        <span class="paw-hero-eyebrow">Islamabad, Rawalpindi &amp; Lahore</span>
+        <h1 id="stories-heading" class="paw-hero-title">Success Stories</h1>
+        <p class="paw-hero-subtitle">
+          Happy tales of rescued pets who found caring homes through our local partner shelters.
+        </p>
+        <div class="paw-hero-actions">
+          <a href="../pages/pets.html" class="btn-paw">Browse Pets</a>
+          <a href="../pages/adopt.html" class="btn-paw-outline">Adopt</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Stories Carousel (always shows featured stories regardless of filter) -->
+    <section class="paw-section stories-carousel-section" aria-labelledby="featured-stories-heading">
+      <div class="container">
+        <div class="mb-3">
+          <h2 id="featured-stories-heading" class="paw-section-title">Featured Stories</h2>
+          <p class="paw-section-subtitle mb-0">
+            Spotlight adoptions from our Islamabad and Twin Cities rescue community.
+          </p>
+        </div>
+
+        <div
+          id="featuredStoriesCarousel"
+          class="carousel slide stories-carousel"
+          data-bs-ride="carousel"
+          data-bs-pause="hover"
+          data-bs-keyboard="true"
+          data-bs-interval="5500"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Featured adoption success stories"
+          tabindex="0"
+        >
+          <!-- Slide indicators populated by ../js/success-stories.js -->
+          <div id="featured-carousel-indicators" class="carousel-indicators stories-carousel-indicators"></div>
+
+          <!-- Slides populated by ../js/success-stories.js -->
+          <div id="featured-carousel-inner" class="carousel-inner"></div>
+
+          <!-- Previous / Next Controls -->
+          <button
+            class="carousel-control-prev stories-carousel-control"
+            type="button"
+            data-bs-target="#featuredStoriesCarousel"
+            data-bs-slide="prev"
+            aria-label="Previous featured story"
+          >
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button
+            class="carousel-control-next stories-carousel-control"
+            type="button"
+            data-bs-target="#featuredStoriesCarousel"
+            data-bs-slide="next"
+            aria-label="Next featured story"
+          >
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Species Filter Buttons & Stories Grid -->
+    <section class="paw-section" aria-labelledby="all-stories-heading">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+          <div>
+            <h2 id="all-stories-heading" class="paw-section-title mb-1">All Adoption Stories</h2>
+            <p id="stories-count" class="stories-count-line mb-0" aria-live="polite">
+              Showing 0 stories
+            </p>
+          </div>
+
+          <!-- Species filter buttons -->
+          <div
+            id="story-filter-buttons"
+            class="stories-filter-group"
+            role="group"
+            aria-label="Filter stories by pet species"
+          >
+            <button type="button" class="stories-filter-btn is-active" data-species="All" aria-pressed="true">
+              All
+            </button>
+            <button type="button" class="stories-filter-btn" data-species="Dog" aria-pressed="false">
+              Dogs
+            </button>
+            <button type="button" class="stories-filter-btn" data-species="Cat" aria-pressed="false">
+              Cats
+            </button>
+            <button type="button" class="stories-filter-btn" data-species="Rabbit" aria-pressed="false">
+              Rabbits
+            </button>
+            <button type="button" class="stories-filter-btn" data-species="Bird" aria-pressed="false">
+              Birds
+            </button>
+          </div>
+        </div>
+
+        <!-- Story cards injected here by ../js/success-stories.js using map() -->
+        <div id="story-grid" class="row g-4" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer injected by ../js/layout.js -->
+  <div id="site-footer"></div>
+
+  <!-- Bootstrap 5 JS Bundle (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Paw Home Shared Scripts + Page Script -->
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/success-stories.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+/* ==========================================================================
+   Paw Home - Success Stories Page Styles (css/success-stories.css)
+   Uses theme variables from css/style.css (--orange, --navy, --cream, --teal)
+   ========================================================================== */
+
+/* Featured Carousel Section */
+.stories-carousel-section {
+  padding-bottom: 0;
+}
+
+.stories-carousel {
+  background-color: var(--white);
+  border: 1px solid rgba(43, 45, 66, 0.12);
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(43, 45, 66, 0.08);
+  overflow: hidden;
+}
+
+.stories-slide-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: var(--gray);
+  overflow: hidden;
+}
+
+.stories-slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.stories-slide-content {
+  padding: 1.75rem 2rem 2.75rem;
+}
+
+.stories-slide-quote {
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--navy);
+  background-color: var(--cream);
+  border-left: 4px solid var(--orange);
+  padding: 0.75rem 1rem;
+  border-radius: 0 0.6rem 0.6rem 0;
+  margin-bottom: 0;
+}
+
+.stories-carousel-control {
+  width: 44px;
+  height: 44px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(43, 45, 66, 0.72);
+  border-radius: 50%;
+  opacity: 0.9;
+  margin: 0 0.75rem;
+}
+
+.stories-carousel-control:hover,
+.stories-carousel-control:focus {
+  background-color: var(--orange);
+  opacity: 1;
+}
+
+.stories-carousel-indicators {
+  margin-bottom: 0.6rem;
+}
+
+.stories-carousel-indicators [data-bs-target] {
+  background-color: var(--navy);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.stories-carousel-indicators .active {
+  background-color: var(--orange);
+}
+
+/* Filter Buttons & Results Count */
+.stories-count-line {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(43, 45, 66, 0.78);
+}
+
+.stories-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.stories-filter-btn {
+  background-color: var(--white);
+  color: var(--navy);
+  border: 1.5px solid rgba(43, 45, 66, 0.22);
+  border-radius: 999px;
+  padding: 0.45rem 1.05rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.stories-filter-btn:hover {
+  border-color: var(--orange);
+  color: var(--orange-dark);
+}
+
+.stories-filter-btn.is-active {
+  background-color: var(--orange);
+  border-color: var(--orange);
+  color: var(--white);
+}
+
+/* CSS Placeholder when a story has no image file */
+.story-img-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--cream) 0%, #FFE8D4 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  text-align: center;
+  color: var(--navy);
+}
+
+.story-placeholder-tag {
+  display: inline-block;
+  background-color: var(--orange);
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.45rem;
+}
+
+.story-placeholder-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* Story Card Content & Heart Like Button */
+.story-quote {
+  font-style: italic;
+  color: var(--navy);
+  background-color: var(--cream);
+  border-left: 3px solid var(--orange);
+  padding: 0.6rem 0.85rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-size: 0.94rem;
+  margin-bottom: 1rem;
+}
+
+.story-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(43, 45, 66, 0.1);
+}
+
+.story-like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--cream);
+  color: var(--navy);
+  border: 1.5px solid rgba(43, 45, 66, 0.2);
+  border-radius: 999px;
+  padding: 0.38rem 0.95rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.story-like-btn:hover {
+  border-color: var(--orange);
+  color: var(--orange-dark);
+}
+
+.story-like-btn.is-liked {
+  background-color: var(--orange);
+  border-color: var(--orange);
+  color: var(--white);
+}
+
+.story-heart-icon {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+/* Mobile responsiveness (tested down to 360px) */
+@media (max-width: 767.98px) {
+  .stories-slide-content {
+    padding: 1.25rem 1.25rem 2.5rem;
+  }
+
+  .stories-carousel-control {
+    width: 36px;
+    height: 36px;
+    margin: 0 0.4rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .stories-filter-btn {
+    padding: 0.38rem 0.82rem;
+    font-size: 0.86rem;
+  }
+}
