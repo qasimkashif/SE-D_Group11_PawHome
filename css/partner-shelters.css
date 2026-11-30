@@ -1,0 +1,417 @@
+/* ==========================================================================
+   Paw Home - Partner Shelters Page Stylesheet
+   ==========================================================================
+   Uses the shared theme variables from css/style.css with clean fallbacks:
+   --orange (#E8743B), --orange-dark (#C95A24), --navy (#2B2D42),
+   --cream (#FFF6EC), --teal (#2A9D8F), --red (#D62828), --white (#FFFFFF).
+   Responsive layout:
+     - Phone (< 768px): 1 column
+     - Tablet (768px - 991px): 2 columns
+     - Desktop (992px+): 3 columns
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Section Header & Filter Bar
+   -------------------------------------------------------------------------- */
+.shelter-section-header {
+  margin-bottom: 1.5rem;
+}
+
+.shelter-filter-bar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  background-color: var(--white, #FFFFFF);
+  border: 1px solid rgba(43, 45, 66, 0.1);
+  border-radius: 1rem;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 6px 20px rgba(43, 45, 66, 0.06);
+  margin-bottom: 1rem;
+}
+
+.shelter-filter-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.shelter-checkbox-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1.5px solid rgba(43, 45, 66, 0.22);
+  border-radius: 0.65rem;
+  background-color: var(--cream, #FFF6EC);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.shelter-checkbox-wrap:hover {
+  border-color: var(--orange, #E8743B);
+}
+
+.shelter-checkbox {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--orange, #E8743B);
+  cursor: pointer;
+}
+
+.shelter-checkbox-text {
+  font-weight: 600;
+  color: var(--navy, #2B2D42);
+  font-size: 0.96rem;
+}
+
+.shelter-reset-btn {
+  min-height: 44px;
+  padding: 0.55rem 1.15rem;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.shelter-status-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.shelter-results-count {
+  font-weight: 600;
+  color: var(--navy, #2B2D42);
+  font-size: 0.96rem;
+}
+
+.shelter-current-time {
+  font-size: 0.88rem;
+  color: rgba(43, 45, 66, 0.72);
+}
+
+/* --------------------------------------------------------------------------
+   2. Open / Closed Status Badges
+   -------------------------------------------------------------------------- */
+.shelter-status-open {
+  background-color: rgba(42, 157, 143, 0.14);
+  color: var(--teal, #2A9D8F);
+  border: 1px solid rgba(42, 157, 143, 0.35);
+}
+
+.shelter-status-closed {
+  background-color: rgba(214, 40, 40, 0.1);
+  color: var(--red, #D62828);
+  border: 1px solid rgba(214, 40, 40, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   3. Selected Shelter Details Panel
+   -------------------------------------------------------------------------- */
+.shelter-detail-panel {
+  background-color: var(--white, #FFFFFF);
+  border: 1px solid rgba(43, 45, 66, 0.12);
+  border-left: 5px solid var(--orange, #E8743B);
+  border-radius: 1rem;
+  padding: 1.25rem 1.35rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 8px 24px rgba(43, 45, 66, 0.08);
+}
+
+.shelter-detail-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.shelter-detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.4rem 0 0.55rem;
+}
+
+.shelter-detail-title {
+  font-size: 1.35rem;
+  margin-bottom: 0;
+  color: var(--navy, #2B2D42);
+}
+
+.shelter-detail-desc {
+  color: rgba(43, 45, 66, 0.86);
+  margin-bottom: 1rem;
+}
+
+.shelter-detail-meta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(43, 45, 66, 0.1);
+}
+
+.shelter-meta-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(43, 45, 66, 0.65);
+  margin-bottom: 0.15rem;
+}
+
+.shelter-meta-value {
+  font-weight: 600;
+  color: var(--navy, #2B2D42);
+  font-size: 0.95rem;
+}
+
+.shelter-detail-close {
+  border: 1.5px solid rgba(43, 45, 66, 0.22);
+  background-color: var(--cream, #FFF6EC);
+  color: var(--navy, #2B2D42);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.shelter-detail-close:hover {
+  border-color: var(--orange, #E8743B);
+  color: var(--orange-dark, #C95A24);
+}
+
+/* --------------------------------------------------------------------------
+   4. Shelter Cards Grid (1 col phone, 2 cols tablet, 3 cols desktop)
+   -------------------------------------------------------------------------- */
+.shelter-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+}
+
+.shelter-card {
+  border-top: 4px solid var(--orange, #E8743B);
+  cursor: pointer;
+}
+
+.shelter-card.is-selected {
+  border-color: var(--orange, #E8743B);
+  box-shadow: 0 10px 28px rgba(232, 116, 59, 0.18);
+}
+
+.shelter-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.shelter-card-desc {
+  color: rgba(43, 45, 66, 0.84);
+  font-size: 0.94rem;
+  margin-bottom: 1rem;
+}
+
+.shelter-info-list {
+  list-style: none;
+  padding: 0.8rem 0.9rem;
+  margin: 0 0 1.1rem;
+  border-radius: 0.75rem;
+  background-color: var(--cream, #FFF6EC);
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  font-size: 0.9rem;
+}
+
+.shelter-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+.shelter-info-key {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(43, 45, 66, 0.65);
+}
+
+.shelter-info-val {
+  color: var(--navy, #2B2D42);
+  font-weight: 500;
+}
+
+.shelter-phone-link {
+  color: var(--orange-dark, #C95A24);
+  font-weight: 600;
+  text-decoration: underline;
+  word-break: break-word;
+}
+
+.shelter-phone-link:hover {
+  color: var(--navy, #2B2D42);
+}
+
+.shelter-card-footer {
+  margin-top: auto;
+}
+
+.shelter-details-btn {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.94rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. Friendly Empty State
+   -------------------------------------------------------------------------- */
+.shelter-empty-state {
+  background-color: var(--white, #FFFFFF);
+  border: 1.5px solid rgba(214, 40, 40, 0.28);
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 6px 20px rgba(43, 45, 66, 0.05);
+}
+
+.shelter-empty-title {
+  color: var(--red, #D62828);
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.shelter-empty-text {
+  color: rgba(43, 45, 66, 0.82);
+  max-width: 520px;
+  margin: 0 auto 1.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. Recently Viewed Section (Last 3 Shelters)
+   -------------------------------------------------------------------------- */
+.recent-shelters-section {
+  margin-top: 3rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid rgba(43, 45, 66, 0.12);
+}
+
+.recent-shelters-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.recent-shelters-count {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy, #2B2D42);
+}
+
+.recent-shelters-empty {
+  background-color: var(--white, #FFFFFF);
+  border: 1px dashed rgba(43, 45, 66, 0.25);
+  border-radius: 0.9rem;
+  padding: 1.2rem 1.25rem;
+  color: rgba(43, 45, 66, 0.78);
+  margin-bottom: 0;
+}
+
+.recent-shelters-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+.recent-shelter-card {
+  border-left: 4px solid var(--teal, #2A9D8F);
+}
+
+.recent-shelter-order {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--teal, #2A9D8F);
+}
+
+.recent-clear-btn {
+  border: 1.5px solid rgba(214, 40, 40, 0.35);
+  background-color: var(--white, #FFFFFF);
+  color: var(--red, #D62828);
+  border-radius: 999px;
+  padding: 0.4rem 0.95rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.recent-clear-btn:hover {
+  background-color: var(--red, #D62828);
+  color: var(--white, #FFFFFF);
+}
+
+/* --------------------------------------------------------------------------
+   7. Responsive Breakpoints (Tablet 768px+ & Desktop 992px+)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  .shelter-filter-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .shelter-filter-search {
+    grid-column: 1 / -1;
+  }
+
+  .shelter-status-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .shelter-detail-meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Two columns on tablets */
+  .shelter-grid,
+  .recent-shelters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .recent-shelters-header {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+@media (min-width: 992px) {
+  .shelter-filter-bar {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) auto auto;
+    align-items: end;
+  }
+
+  .shelter-filter-search {
+    grid-column: auto;
+  }
+
+  /* Three columns on desktop */
+  .shelter-grid,
+  .recent-shelters-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

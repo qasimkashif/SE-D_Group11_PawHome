@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="56" fill="#FFF6EC" stroke="#E8743B" stroke-width="4"/>
+  <!-- Tail -->
+  <polygon points="35,76 22,89 41,85" fill="#C95A24"/>
+  <!-- Body -->
+  <ellipse cx="58" cy="68" rx="22" ry="19" fill="#E8743B"/>
+  <!-- Wing -->
+  <ellipse cx="52" cy="70" rx="13" ry="10" transform="rotate(-15 52 70)" fill="#2A9D8F"/>
+  <!-- Head -->
+  <circle cx="69" cy="46" r="15" fill="#E8743B"/>
+  <!-- Crest -->
+  <path d="M65 32C67 24 73 24 74 31" stroke="#C95A24" stroke-width="4" stroke-linecap="round"/>
+  <!-- Eye -->
+  <circle cx="73" cy="44" r="3" fill="#2B2D42"/>
+  <!-- Beak -->
+  <polygon points="83,45 94,49 83,53" fill="#FFD166"/>
+  <!-- Perch & Feet -->
+  <line x1="36" y1="90" x2="86" y2="90" stroke="#2B2D42" stroke-width="4" stroke-linecap="round"/>
+  <path d="M54 85V90M64 85V90" stroke="#2B2D42" stroke-width="3" stroke-linecap="round"/>
+</svg>
