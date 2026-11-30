@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Paw Home - About Page Styles (css/about.css)
+   Uses theme variables from css/style.css (--orange, --navy, --cream, --teal)
+   ========================================================================== */
+
+/* Team and shelter photo gallery in "Our Story" */
+.about-team-photo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  background: var(--white);
+  border: 1px solid rgba(43, 45, 66, 0.08);
+  border-radius: 1.25rem;
+  padding: 0.65rem;
+  box-shadow: 0 8px 24px rgba(43, 45, 66, 0.06);
+}
+
+.about-team-image {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0.85rem;
+  background: var(--navy);
+}
+
+.about-team-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.about-team-image figcaption {
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 0.55rem 0.25rem;
+}
+
+/* Impact stats section */
+.about-stats-section {
+  background-color: var(--white);
+  border-top: 1px solid rgba(43, 45, 66, 0.08);
+  border-bottom: 1px solid rgba(43, 45, 66, 0.08);
+}
+
+.about-stat-card {
+  text-align: center;
+  border-top: 4px solid var(--orange);
+}
+
+.about-stat-number {
+  font-size: 2.35rem;
+  font-weight: 800;
+  color: var(--orange);
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+}
+
+.about-stat-label {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0;
+}
+
+/* Values cards accent */
+.about-value-card {
+  border-left: 4px solid var(--teal);
+}
+
+/* Bottom CTA banner */
+.about-cta-wrap {
+  background-color: var(--navy);
+  color: var(--white);
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.about-cta-wrap h3 {
+  color: var(--white);
+}
+
+@media (min-width: 768px) {
+  .about-cta-wrap {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

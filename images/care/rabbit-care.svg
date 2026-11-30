@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="56" fill="#FFF6EC" stroke="#E8743B" stroke-width="4"/>
+  <!-- Long Ears -->
+  <ellipse cx="47" cy="34" rx="8" ry="21" transform="rotate(-10 47 34)" fill="#E8743B"/>
+  <ellipse cx="73" cy="34" rx="8" ry="21" transform="rotate(10 73 34)" fill="#E8743B"/>
+  <ellipse cx="47" cy="35" rx="4" ry="14" transform="rotate(-10 47 35)" fill="#FFD6BA"/>
+  <ellipse cx="73" cy="35" rx="4" ry="14" transform="rotate(10 73 35)" fill="#FFD6BA"/>
+  <!-- Head -->
+  <ellipse cx="60" cy="67" rx="24" ry="21" fill="#E8743B"/>
+  <!-- Cheeks -->
+  <circle cx="44" cy="70" r="6" fill="#FFD6BA"/>
+  <circle cx="76" cy="70" r="6" fill="#FFD6BA"/>
+  <!-- Eyes -->
+  <circle cx="50" cy="63" r="3.3" fill="#2B2D42"/>
+  <circle cx="70" cy="63" r="3.3" fill="#2B2D42"/>
+  <!-- Nose -->
+  <ellipse cx="60" cy="69" rx="4" ry="3" fill="#FFF6EC"/>
+  <!-- Smile -->
+  <path d="M55 75C57.5 77 62.5 77 65 75" stroke="#2B2D42" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

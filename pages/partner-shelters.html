@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner Shelters | Paw Home</title>
+
+  <!-- Bootstrap 5 CSS (CDN) for shared header/footer and responsive layout -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+  <!-- Paw Home Global Theme (relative path from pages/) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Partner Shelters Page Styles -->
+  <link rel="stylesheet" href="../css/partner-shelters.css">
+</head>
+<body>
+  <!-- Accessible skip link for keyboard users -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Shared header & mobile hamburger menu injected by ../js/layout.js -->
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+    <!-- Hero Section -->
+    <section class="paw-hero">
+      <div class="container">
+        <span class="paw-hero-eyebrow">Verified Rescue Network</span>
+        <h1 class="paw-hero-title">Partner shelters across Pakistan</h1>
+        <p class="paw-hero-subtitle">
+          Find trusted rescue centers in Islamabad, Rawalpindi, Lahore, and Karachi.
+          Search by shelter name, filter by city, and check which centers are open right now.
+        </p>
+        <div class="paw-hero-actions">
+          <a href="../index.html" class="btn-paw-outline">Back to Home</a>
+          <a href="../pages/pets.html" class="btn-paw">Browse Pets</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Shelters Directory Section -->
+    <section class="paw-section" aria-labelledby="shelters-directory-heading">
+      <div class="container">
+        <div class="shelter-section-header">
+          <div>
+            <h2 id="shelters-directory-heading" class="paw-section-title">Explore partner shelters</h2>
+            <p class="paw-section-subtitle mb-0">
+              Click any shelter card or its View details button to inspect contact details and save it to your recently viewed list.
+            </p>
+          </div>
+        </div>
+
+        <!-- Live Filter Bar -->
+        <form id="shelter-filter-form" class="shelter-filter-bar" role="search" aria-label="Filter partner shelters">
+          <div class="shelter-filter-field shelter-filter-search">
+            <label for="shelter-search" class="paw-label">Search by shelter name</label>
+            <input
+              type="search"
+              id="shelter-search"
+              class="paw-input"
+              placeholder="e.g. Margalla Paws, Rawal Rescue..."
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="shelter-filter-field">
+            <label for="shelter-city" class="paw-label">City</label>
+            <select id="shelter-city" class="paw-select">
+              <option value="All">All Cities</option>
+              <option value="Islamabad">Islamabad</option>
+              <option value="Rawalpindi">Rawalpindi</option>
+              <option value="Lahore">Lahore</option>
+              <option value="Karachi">Karachi</option>
+            </select>
+          </div>
+
+          <div class="shelter-filter-field shelter-filter-toggle">
+            <label class="shelter-checkbox-wrap" for="shelter-open-now">
+              <input type="checkbox" id="shelter-open-now" class="shelter-checkbox">
+              <span class="shelter-checkbox-text">Open now</span>
+            </label>
+          </div>
+
+          <div class="shelter-filter-field shelter-filter-actions">
+            <button type="button" id="shelter-reset-btn" class="btn-paw-outline shelter-reset-btn">
+              Reset filters
+            </button>
+          </div>
+        </form>
+
+        <!-- Live Result Count & Local Time Note -->
+        <div class="shelter-status-bar">
+          <p id="shelter-results-count" class="shelter-results-count mb-0" aria-live="polite"></p>
+          <p id="shelter-current-time" class="shelter-current-time mb-0"></p>
+        </div>
+
+        <!-- Selected Shelter Details Panel (shown when a user clicks a card or View details) -->
+        <section
+          id="shelter-detail-panel"
+          class="shelter-detail-panel"
+          aria-labelledby="detail-shelter-name"
+          aria-live="polite"
+          hidden
+        >
+          <div class="shelter-detail-top">
+            <div>
+              <p class="shelter-detail-notice success-text mb-1" id="detail-saved-notice">
+                Added to your recently viewed shelters.
+              </p>
+              <div class="shelter-detail-badges">
+                <span id="detail-shelter-city" class="paw-badge paw-badge-navy"></span>
+                <span id="detail-shelter-status" class="paw-badge"></span>
+              </div>
+              <h3 id="detail-shelter-name" class="shelter-detail-title"></h3>
+            </div>
+            <button
+              type="button"
+              id="detail-close-btn"
+              class="shelter-detail-close"
+              aria-label="Close shelter details"
+            >
+              Close
+            </button>
+          </div>
+
+          <p id="detail-shelter-desc" class="shelter-detail-desc"></p>
+
+          <div class="shelter-detail-meta">
+            <div>
+              <span class="shelter-meta-label">Address</span>
+              <span id="detail-shelter-address" class="shelter-meta-value"></span>
+            </div>
+            <div>
+              <span class="shelter-meta-label">Opening Hours</span>
+              <span id="detail-shelter-hours" class="shelter-meta-value"></span>
+            </div>
+            <div>
+              <span class="shelter-meta-label">Phone</span>
+              <a id="detail-shelter-phone" class="shelter-phone-link" href="#"></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Friendly Empty State (shown when no shelters match the active filters) -->
+        <div id="shelter-empty-state" class="shelter-empty-state" role="status" aria-live="polite" hidden>
+          <h3 class="shelter-empty-title">No matching partner shelters found</h3>
+          <p class="shelter-empty-text">
+            We could not find any shelters matching your search or filter selection.
+            Try clearing the shelter name, choosing "All Cities", or turning off "Open now".
+          </p>
+          <button type="button" id="empty-reset-btn" class="btn-paw">Show all shelters</button>
+        </div>
+
+        <!-- Responsive Shelter Cards Grid (1 col phone, 2 cols tablet, 3 cols desktop) -->
+        <div id="shelters-grid" class="shelter-grid" aria-live="polite"></div>
+
+        <!-- Recently Viewed Shelters Section (Last 3 viewed, persisted in localStorage) -->
+        <section class="recent-shelters-section" aria-labelledby="recent-shelters-heading">
+          <div class="recent-shelters-header">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="paw-badge paw-badge-teal">Saved Locally</span>
+                <span id="recent-shelters-count" class="recent-shelters-count">0 of 3</span>
+              </div>
+              <h2 id="recent-shelters-heading" class="paw-section-title mb-1">Recently viewed shelters</h2>
+              <p class="paw-section-subtitle mb-0">
+                Your last 3 inspected shelters appear here, newest first.
+              </p>
+            </div>
+            <button
+              type="button"
+              id="clear-recent-btn"
+              class="recent-clear-btn"
+              hidden
+            >
+              Clear history
+            </button>
+          </div>
+
+          <p id="recent-shelters-empty" class="recent-shelters-empty">
+            No shelters viewed yet. Click any shelter card or its "View details" button above to keep quick access here.
+          </p>
+
+          <div id="recent-shelters-list" class="recent-shelters-grid" aria-live="polite" hidden></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer injected by ../js/layout.js -->
+  <div id="site-footer"></div>
+
+  <!-- Bootstrap 5 JS Bundle (CDN) for shared navbar collapse & dropdown -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Paw Home Shared Scripts (relative paths from pages/) -->
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/layout.js"></script>
+  <!-- Partner Shelters Page Script -->
+  <script src="../js/partner-shelters.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+/* ==========================================================================
+   Paw Home - How It Works & Cost Estimator Styles
+   ========================================================================== */
+
+/* 5-step adoption stepper bar */
+.stepper-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+
+.step-btn {
+  flex: 1 1 150px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: left;
+  background-color: var(--white);
+  color: var(--navy);
+  border: 2px solid rgba(43, 45, 66, 0.15);
+  border-radius: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+.step-btn:hover {
+  border-color: var(--orange);
+  transform: translateY(-1px);
+}
+
+.step-btn.is-active {
+  background-color: var(--orange);
+  border-color: var(--orange);
+  color: var(--white);
+}
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--cream);
+  color: var(--navy);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-btn.is-active .step-num {
+  background-color: var(--white);
+  color: var(--orange-dark);
+}
+
+/* Active step content panel */
+.step-panel-card {
+  background-color: var(--white);
+  border: 1px solid rgba(43, 45, 66, 0.12);
+  border-radius: 1rem;
+  padding: 1.75rem;
+  box-shadow: 0 6px 20px rgba(43, 45, 66, 0.07);
+}
+
+.step-checklist {
+  padding-left: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.step-checklist li {
+  margin-bottom: 0.45rem;
+}
+
+/* Cost estimator result card */
+.cost-result-card {
+  background-color: var(--white);
+  border: 2px solid var(--teal);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 8px 22px rgba(42, 157, 143, 0.12);
+}
+
+.cost-total-box {
+  background-color: var(--cream);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--orange);
+}
+
+.cost-total-amount {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.cost-breakdown-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cost-breakdown-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed rgba(43, 45, 66, 0.14);
+}
+
+.cost-breakdown-list li:last-child {
+  border-bottom: none;
+}
+
+/* Mobile polish */
+@media (max-width: 576px) {
+  .stepper-nav {
+    flex-direction: column;
+  }
+
+  .step-btn {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .step-panel-card {
+    padding: 1.25rem;
+  }
+
+  .cost-total-amount {
+    font-size: 1.55rem;
+  }
+}
