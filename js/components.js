@@ -12,6 +12,51 @@
       .replace(/'/g, "&#39;");
   }
 
+  function getBasePath() {
+    var attr = document.body ? document.body.getAttribute("data-base-path") : "";
+    if (attr === ".." || attr === ".") return attr;
+    return global.location.pathname.indexOf("/pages/") !== -1 ? ".." : ".";
+  }
+
+  function getRouteUrl(route, params) {
+    var base = getBasePath();
+    var rootPrefix = base === ".." ? "../" : "";
+    var pagesPrefix = base === ".." ? "" : "pages/";
+    var query = new URLSearchParams(params || {});
+
+    var target = "";
+    switch (route) {
+      case "adopt":
+        target = pagesPrefix + "adoption-application.html";
+        break;
+      case "applications":
+        target = pagesPrefix + "my-applications.html";
+        break;
+      case "quiz":
+        target = pagesPrefix + "find-my-pet-quiz.html";
+        break;
+      case "home":
+        target = rootPrefix + "index.html";
+        break;
+      case "browse":
+      case "fav":
+      case "care":
+      case "shelters":
+      case "events":
+      case "more":
+      case "login":
+        target = rootPrefix + "index.html";
+        query.set("view", route);
+        break;
+      default:
+        target = rootPrefix + "index.html";
+        break;
+    }
+
+    var qs = query.toString();
+    return target + (qs ? "?" + qs : "");
+  }
+
   var NAV_ITEMS = [
     { id: "home", label: "Home" },
     { id: "browse", label: "Browse" },
@@ -49,7 +94,9 @@
         ? '<span class="nav-badge" aria-label="' + activeAppCount + ' active applications">' + activeAppCount + "</span>"
         : "";
       return (
-        '<button type="button" class="' +
+        '<a href="' +
+        escapeHtml(getRouteUrl(item.id)) +
+        '" class="' +
         classes.join(" ") +
         '" data-nav-route="' +
         item.id +
@@ -58,7 +105,7 @@
         ">" +
         escapeHtml(item.label) +
         badge +
-        "</button>"
+        "</a>"
       );
     }).join("");
   }
@@ -68,10 +115,13 @@
     var drawer = document.getElementById("mobile-drawer");
     var activeCount = PawHome.store.getActiveApplicationsCount();
     var linksHtml = renderNavLinksHtml(activeRoute, activeCount);
+    var homeHref = escapeHtml(getRouteUrl("home"));
 
     header.innerHTML =
       '<div class="container header-inner">' +
-      '<a href="#adopt" class="brand-logo" data-nav-route="adopt" aria-label="Paw Home">' +
+      '<a href="' +
+      homeHref +
+      '" class="brand-logo" data-nav-route="home" aria-label="Paw Home">' +
       getLogoSvg() +
       '<span class="brand-wordmark">Paw <span>Home</span></span>' +
       "</a>" +
@@ -89,7 +139,9 @@
 
     drawer.innerHTML =
       '<div class="drawer-header">' +
-      '<a href="#adopt" class="brand-logo" data-nav-route="adopt">' +
+      '<a href="' +
+      homeHref +
+      '" class="brand-logo" data-nav-route="home">' +
       getLogoSvg() +
       '<span class="brand-wordmark">Paw <span>Home</span></span>' +
       "</a>" +
@@ -112,7 +164,7 @@
       backdrop.hidden = false;
       drawer.setAttribute("aria-hidden", "false");
       if (trigger) trigger.setAttribute("aria-expanded", "true");
-      var firstLink = drawer.querySelector("button");
+      var firstLink = drawer.querySelector("a, button");
       if (firstLink) firstLink.focus();
     } else {
       drawer.hidden = true;
@@ -144,11 +196,8 @@
     }
 
     document.querySelectorAll("[data-nav-route]").forEach(function (el) {
-      el.addEventListener("click", function (e) {
-        e.preventDefault();
-        var route = el.getAttribute("data-nav-route");
+      el.addEventListener("click", function () {
         setDrawerOpen(false);
-        PawHome.router.navigate(route);
       });
     });
   }
@@ -165,10 +214,10 @@
       "</div>" +
       '<p style="margin:0 0 1rem;color:rgba(255,255,255,0.78);font-size:0.92rem;max-width:32ch;">Connecting rescued dogs and cats in Islamabad and Rawalpindi with caring forever homes.</p>' +
       '<ul class="footer-links">' +
-      '<li><button type="button" class="footer-link-btn" data-footer-route="adopt">Adoption Application</button></li>' +
-      '<li><button type="button" class="footer-link-btn" data-footer-route="applications">My Applications</button></li>' +
-      '<li><button type="button" class="footer-link-btn" data-footer-route="quiz">Find My Pet Quiz</button></li>' +
-      '<li><button type="button" class="footer-link-btn" data-footer-route="browse">Browse Available Pets</button></li>' +
+      '<li><a class="footer-link-btn" href="' + escapeHtml(getRouteUrl("adopt")) + '">Adoption Application</a></li>' +
+      '<li><a class="footer-link-btn" href="' + escapeHtml(getRouteUrl("applications")) + '">My Applications</a></li>' +
+      '<li><a class="footer-link-btn" href="' + escapeHtml(getRouteUrl("quiz")) + '">Find My Pet Quiz</a></li>' +
+      '<li><a class="footer-link-btn" href="' + escapeHtml(getRouteUrl("browse")) + '">Browse Available Pets</a></li>' +
       "</ul>" +
       "</div>" +
       "<div>" +
@@ -177,23 +226,23 @@
       "<li>House 14, Street 7, Sector F-7/2, Islamabad, Pakistan</li>" +
       "<li>Phone: +92 51 2654321 / 0300-5551234</li>" +
       "<li>Email: hello@pawhome.pk</li>" +
-      "<li>Visiting Hours: Tue – Sun, 10:00 AM – 6:00 PM</li>" +
+      "<li>Visiting Hours: Tue &ndash; Sun, 10:00 AM &ndash; 6:00 PM</li>" +
       "</ul>" +
       "</div>" +
       "<div>" +
-      '<h3 class="footer-heading">Community & Social</h3>' +
+      '<h3 class="footer-heading">Community &amp; Social</h3>' +
       '<p style="margin:0;color:rgba(255,255,255,0.78);font-size:0.92rem;">Follow twin-city rescue updates, weekend adoption camps at F-9 Park, and vaccination drives.</p>' +
       '<div class="social-row">' +
-      '<a href="#events" class="social-icon-link" data-footer-route="events" aria-label="Paw Home Instagram">' +
+      '<a href="' + escapeHtml(getRouteUrl("events")) + '" class="social-icon-link" aria-label="Paw Home Instagram">' +
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>' +
       "</a>" +
-      '<a href="#events" class="social-icon-link" data-footer-route="events" aria-label="Paw Home Facebook">' +
+      '<a href="' + escapeHtml(getRouteUrl("events")) + '" class="social-icon-link" aria-label="Paw Home Facebook">' +
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>' +
       "</a>" +
-      '<a href="#shelters" class="social-icon-link" data-footer-route="shelters" aria-label="Paw Home X">' +
+      '<a href="' + escapeHtml(getRouteUrl("shelters")) + '" class="social-icon-link" aria-label="Paw Home X">' +
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>' +
       "</a>" +
-      '<a href="#shelters" class="social-icon-link" data-footer-route="shelters" aria-label="Paw Home WhatsApp">' +
+      '<a href="' + escapeHtml(getRouteUrl("shelters")) + '" class="social-icon-link" aria-label="Paw Home WhatsApp">' +
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>' +
       "</a>" +
       "</div>" +
@@ -204,13 +253,6 @@
       "<span>Islamabad &bull; Rawalpindi Pet Adoption Portal</span>" +
       "</div>" +
       "</div>";
-
-    footer.querySelectorAll("[data-footer-route]").forEach(function (btn) {
-      btn.addEventListener("click", function (e) {
-        e.preventDefault();
-        PawHome.router.navigate(btn.getAttribute("data-footer-route"));
-      });
-    });
   }
 
   function renderHussainPagesStrip(activeRoute) {
@@ -227,13 +269,13 @@
       tabs
         .map(function (t) {
           return (
-            '<button type="button" class="strip-tab' +
+            '<a class="strip-tab' +
             (t.id === activeRoute ? " is-active" : "") +
-            '" data-strip-route="' +
-            t.id +
+            '" href="' +
+            escapeHtml(getRouteUrl(t.id)) +
             '">' +
             escapeHtml(t.label) +
-            "</button>"
+            "</a>"
           );
         })
         .join("") +
@@ -242,12 +284,8 @@
     );
   }
 
-  function bindStripEvents(container) {
-    container.querySelectorAll("[data-strip-route]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        PawHome.router.navigate(btn.getAttribute("data-strip-route"));
-      });
-    });
+  function bindStripEvents() {
+    // Strip tabs are real relative <a> links that resolve cleanly across / and /pages/
   }
 
   function showModal(options) {
@@ -343,20 +381,32 @@
           ? "Pets you bookmarked while browsing our Islamabad and Rawalpindi shelters."
           : "Every pet is health-checked, vaccinated, and ready to meet loving families in the twin cities.";
 
+      var homeHeroCta =
+        route === "home"
+          ? '<div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.1rem;">' +
+            '<a class="btn btn-primary" href="' + escapeHtml(getRouteUrl("adopt", { pet: "bruno" })) + '">Apply to Adopt</a>' +
+            '<a class="btn btn-teal" href="' + escapeHtml(getRouteUrl("quiz")) + '">Find My Pet Quiz</a>' +
+            '<a class="btn btn-secondary" href="' + escapeHtml(getRouteUrl("applications")) + '">My Applications</a>' +
+            "</div>"
+          : "";
+
       main.innerHTML =
         '<div class="container">' +
         renderHussainPagesStrip(route) +
         '<div class="page-hero">' +
-        '<span class="page-eyebrow">Islamabad & Rawalpindi</span>' +
+        '<span class="page-eyebrow">Islamabad &amp; Rawalpindi</span>' +
         '<h1 class="page-title">' +
         escapeHtml(title) +
         "</h1>" +
         '<p class="page-subtitle">' +
         escapeHtml(subtitle) +
         "</p>" +
+        homeHeroCta +
         "</div>" +
         (pets.length === 0
-          ? '<div class="card card-body"><p style="margin:0 0 1rem;">No favourite pets saved yet. Browse available companions to bookmark your favourites.</p><button type="button" class="btn btn-primary" data-go-browse="1">Browse Pets</button></div>'
+          ? '<div class="card card-body"><p style="margin:0 0 1rem;">No favourite pets saved yet. Browse available companions to bookmark your favourites.</p><a class="btn btn-primary" href="' +
+            escapeHtml(getRouteUrl("browse")) +
+            '">Browse Pets</a></div>'
           : '<div class="pets-grid">' +
             pets
               .map(function (pet) {
@@ -386,9 +436,9 @@
                   escapeHtml(pet.bio) +
                   "</p>" +
                   '<div class="browse-pet-actions">' +
-                  '<button type="button" class="btn btn-primary btn-sm" data-adopt-pet="' +
-                  pet.id +
-                  '">Apply to Adopt</button>' +
+                  '<a class="btn btn-primary btn-sm" href="' +
+                  escapeHtml(getRouteUrl("adopt", { pet: pet.id })) +
+                  '">Apply to Adopt</a>' +
                   '<button type="button" class="fav-icon-btn' +
                   (isFav ? " is-fav" : "") +
                   '" data-toggle-fav="' +
@@ -408,24 +458,12 @@
             "</div>") +
         "</div>";
 
-      bindStripEvents(main);
-      main.querySelectorAll("[data-adopt-pet]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          PawHome.router.navigate("adopt", { pet: btn.getAttribute("data-adopt-pet") });
-        });
-      });
       main.querySelectorAll("[data-toggle-fav]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           PawHome.store.toggleFavorite(btn.getAttribute("data-toggle-fav"));
           renderSecondaryPage(route);
         });
       });
-      var goBrowse = main.querySelector("[data-go-browse]");
-      if (goBrowse) {
-        goBrowse.addEventListener("click", function () {
-          PawHome.router.navigate("browse");
-        });
-      }
       return;
     }
 
@@ -482,7 +520,9 @@
         cardsHtml =
           '<div class="card card-body"><h2 style="margin:0 0 0.45rem;font-size:1.1rem;">What Does the Adoption Fee Cover?</h2><p style="margin:0;color:var(--color-navy-muted);font-size:0.92rem;">Fees between Rs. 1,500 and Rs. 4,000 directly fund initial vaccinations, deworming, and rescue care.</p></div>' +
           '<div class="card card-body"><h2 style="margin:0 0 0.45rem;font-size:1.1rem;">4-Stage Application Process</h2><p style="margin:0;color:var(--color-navy-muted);font-size:0.92rem;">Every application moves transparently from Submitted &rarr; Review &rarr; Visit &rarr; Decision.</p></div>' +
-          '<div class="card card-body"><h2 style="margin:0 0 0.45rem;font-size:1.1rem;">Need Help Choosing?</h2><p style="margin:0 0 0.85rem;color:var(--color-navy-muted);font-size:0.92rem;">Take our 6-question Find My Pet Quiz for an instant match score.</p><button type="button" class="btn btn-primary btn-sm" id="more-quiz-btn">Take the Quiz</button></div>';
+          '<div class="card card-body"><h2 style="margin:0 0 0.45rem;font-size:1.1rem;">Need Help Choosing?</h2><p style="margin:0 0 0.85rem;color:var(--color-navy-muted);font-size:0.92rem;">Take our 6-question Find My Pet Quiz for an instant match score.</p><a class="btn btn-primary btn-sm" href="' +
+          escapeHtml(getRouteUrl("quiz")) +
+          '">Take the Quiz</a></div>';
       }
 
       main.innerHTML =
@@ -501,18 +541,9 @@
         cardsHtml +
         "</div>" +
         "</div>";
-
-      bindStripEvents(main);
-      var qBtn = document.getElementById("more-quiz-btn");
-      if (qBtn) {
-        qBtn.addEventListener("click", function () {
-          PawHome.router.navigate("quiz");
-        });
-      }
       return;
     }
 
-    // Login view
     main.innerHTML =
       '<div class="container">' +
       renderHussainPagesStrip(route) +
@@ -530,7 +561,6 @@
       "</div>" +
       "</div>";
 
-    bindStripEvents(main);
     document.getElementById("login-demo-form").addEventListener("submit", function (e) {
       e.preventDefault();
       showToast("Signed in as Ali Raza (Islamabad)");
@@ -538,8 +568,18 @@
     });
   }
 
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      var drawer = document.getElementById("mobile-drawer");
+      if (drawer && !drawer.hidden) {
+        setDrawerOpen(false);
+      }
+    }
+  });
+
   PawHome.ui = {
     escapeHtml: escapeHtml,
+    getRouteUrl: getRouteUrl,
     renderHeader: renderHeader,
     renderFooter: renderFooter,
     renderHussainPagesStrip: renderHussainPagesStrip,
